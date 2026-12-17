@@ -1,789 +1,538 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOC Infrastructure Lab | Eva Kamau</title>
-  <meta
-    name="description"
-    content="SOC Infrastructure Lab project by Eva Kamau, covering pfSense, VLAN segmentation, Ubuntu, Windows Server, Splunk, OpenVAS, and security monitoring workflows."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <style>
-    :root {
-      --bg: #0b1424;
-      --bg-soft: #111f36;
-      --panel: rgba(19, 31, 54, 0.94);
-      --panel-hover: rgba(24, 38, 66, 0.98);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f4f7ff;
-      --muted: #aeb9d1;
-      --accent: #84c6ff;
-      --button: #77bcff;
-      --button-dark: #1f3557;
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-      --radius: 24px;
-      --radius-sm: 14px;
-      --max-width: 1180px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home SOC Lab Case Study</title>
+<meta name="description" content="Engineering case study: a virtualised SOC lab with pfSense VLAN segmentation, Splunk log forwarding, OpenVAS vulnerability scanning, Docker and Portainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineering case study, calm and exact; same person as the portfolio.
+   IDEA: an engineer's lab notebook: architecture first, then numbered stages with evidence.
+   PICTURE: the lab topology at the top, plus segmentation and log-flow diagrams in their sections.
+   COLOUR and TYPE: portfolio palette, black/navy with restrained teal and cyan; Space Grotesk, Inter, JetBrains Mono.
+   LAYOUT: sticky TOC left, 760px article right; TOC collapses above content on mobile. */
+:root{color-scheme:dark;--bg:#05070b;--panel:#0d1426;--panel2:#0a1122;--line:#1a2640;--ink:#e7ecf3;--dim:#a8b3c4;--mute:#6f7c93;--g:#2ef2a0;--c:#38d6ff;--gs:rgba(46,242,160,.12);--cs:rgba(56,214,255,.10)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.72 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--c)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;text-wrap:balance;margin:0;color:var(--ink)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.06;letter-spacing:-.02em}
+h2{display:flex;align-items:baseline;gap:12px;font-size:clamp(23px,2.6vw,29px);line-height:1.2;margin:0 0 16px}
+h3{font-size:17.5px;line-height:1.3;margin:26px 0 8px}
+.sn{flex:none;font:600 12.5px/1 "JetBrains Mono",monospace;color:var(--c);background:var(--cs);border:1px solid rgba(56,214,255,.25);border-radius:6px;padding:5px 7px;transform:translateY(-3px)}
+p{margin:0 0 14px}
+svg.lucide{width:18px;height:18px;stroke-width:1.8;flex:none}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:6px}
+code{font:.86em "JetBrains Mono",monospace;color:#d7ecff;background:#0a1224;border:1px solid var(--line);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
 
-    * {
-      box-sizing: border-box;
-    }
+/* code blocks */
+.code{position:relative;margin:10px 0 22px;border:1px solid var(--line);border-radius:10px;background:#070c18;overflow:hidden}
+.code .lbl{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);font:12.5px "JetBrains Mono",monospace;color:var(--mute)}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.7 "JetBrains Mono",monospace;color:#d6e2f0}
+.copy{min-height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:12.5px Inter,sans-serif;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--c)}
+.t-c{color:#6f7c93;font-style:italic}.t-k{color:#2ef2a0}.t-s{color:#f6c177}.t-f{color:#38d6ff}.t-v{color:#c4a7ff}.t-ok{color:#2ef2a0}.t-w{color:#f6c177}.t-p{color:#6f7c93}
 
-    html {
-      scroll-behavior: smooth;
-    }
+nav.top{position:sticky;top:0;z-index:30;background:rgba(5,7,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top div{display:flex;align-items:center;gap:16px;padding:10px max(5vw,18px)}
+nav.top a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:500;min-height:40px}
+nav.top a:hover{color:var(--g)}
+nav.top span{margin-left:auto;color:var(--mute);font-size:14px}
 
-    body {
-      margin: 0;
-      font-family: "Inter", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(133, 178, 255, 0.15), transparent 28%),
-        radial-gradient(circle at top right, rgba(58, 118, 255, 0.12), transparent 25%),
-        linear-gradient(180deg, #1e2a43 0%, #091426 18%, #06111f 100%);
-      line-height: 1.65;
-    }
+header{padding:clamp(40px,6vw,76px) max(5vw,18px) 28px;background:radial-gradient(900px 380px at 92% 0%,rgba(56,214,255,.08),transparent 60%)}
+.hwrap{max-width:1180px;margin:0 auto}
+.lede{color:var(--dim);font-size:18px;max-width:70ch;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;margin:28px 0 0;padding:0;list-style:none;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts li{background:var(--panel2);padding:14px 16px}
+.facts b{display:block;font:600 15px "Space Grotesk",sans-serif;color:var(--ink)}
+.facts span{font-size:13.5px;color:var(--mute)}
+.topo{max-width:1180px;margin:26px auto 0;border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:16px}
+.topo svg{display:block;width:100%;height:auto}
+.topo p{color:var(--mute);font-size:13.5px;margin:10px 4px 0}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+.layout{max-width:1180px;margin:0 auto;padding:36px max(5vw,18px) 72px;display:grid;grid-template-columns:240px minmax(0,760px);gap:56px;justify-content:center}
+.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+.toc summary{display:none}
+.toc .grp{font-size:12.5px;color:var(--mute);margin:16px 10px 6px;font-weight:500}
+.toc .grp:first-child{margin-top:0}
+.toc a{display:flex;gap:10px;padding:6px 10px;border-radius:7px;text-decoration:none;color:var(--dim);font-size:14px;line-height:1.35;border-left:2px solid transparent}
+.toc a i{font:12px/1.55 "JetBrains Mono",monospace;font-style:normal;color:var(--mute);flex:none}
+.toc a:hover{background:var(--panel);color:var(--ink)}
+.toc a.on{color:var(--ink);background:var(--panel);border-left-color:var(--c)}
+.toc a.on i{color:var(--c)}
+@media(max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}
+ .toc{position:sticky;top:61px;z-index:20;max-height:none;overflow:visible;background:rgba(5,7,11,.95);border:1px solid var(--line);border-radius:10px}
+ .toc summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;cursor:pointer;list-style:none;font-size:14.5px}
+ .toc summary::-webkit-details-marker{display:none}
+ .toc summary b{color:var(--mute);font-weight:500}
+ .toc summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .toc summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-3px)}
+ .toc[open] summary::after{transform:rotate(-135deg)}
+ .toc .list{max-height:60vh;overflow:auto;padding:0 6px 10px;border-top:1px solid var(--line)}
+ .toc .grp:first-child{margin-top:12px}
+}
 
-    .page-shell {
-      width: min(var(--max-width), calc(100% - 2rem));
-      margin: 1rem auto;
-      background: linear-gradient(180deg, rgba(8, 19, 36, 0.95), rgba(8, 18, 34, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
+.part{font:500 13px Inter,sans-serif;color:var(--g);margin:40px 0 4px;display:flex;align-items:center;gap:10px}
+.part::after{content:"";flex:1;height:1px;background:var(--line)}
+.part:first-child{margin-top:0}
+section.stage{padding:24px 0 30px;border-bottom:1px solid var(--line)}
+section.stage:last-of-type{border-bottom:0}
+article p,article li{color:var(--dim)}
+article ul,article ol{padding-left:20px;margin:0 0 16px}
+article li{margin-bottom:6px}
+article li::marker{color:var(--mute)}
+article strong{color:var(--ink);font-weight:600}
+.why{border-left:2px solid var(--c);padding:2px 0 2px 16px;margin:0 0 18px;color:var(--ink)}
 
-    .container {
-      width: min(100%, calc(100% - 5rem));
-      margin: 0 auto;
-    }
+figure{margin:18px 0 24px}
+figure button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;cursor:zoom-in;transition:border-color .2s}
+figure button:hover{border-color:rgba(56,214,255,.5)}
+figure img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#05070b}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.5}
+figcaption b{color:var(--dim);font-weight:500}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair figure{margin:14px 0 18px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
 
-    .site-header {
-      padding: 0 0 2rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
+.trouble{margin:18px 0 22px;padding:16px 18px;border:1px solid rgba(246,193,119,.3);border-radius:10px;background:rgba(246,193,119,.05)}
+.trouble h3{margin:0 0 8px;display:flex;align-items:center;gap:8px;color:#f6c177}
+.trouble p:last-child{margin-bottom:0}
 
-    .navbar {
-      min-height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
+/* diagrams */
+.dg{margin:16px 0 24px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.dg .cap{font-size:13.5px;color:var(--mute);margin-top:12px}
+.vl{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:center}
+.trunk{padding:14px;border:1px solid var(--g);border-radius:10px;background:rgba(46,242,160,.06);text-align:center}
+.trunk b{display:block;font-family:"Space Grotesk";font-size:16px}
+.trunk span{font-size:13px;color:var(--dim)}
+.vrows{display:grid;gap:8px;position:relative}
+.vrow{display:grid;grid-template-columns:90px 70px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:14px;position:relative}
+.vrow::before{content:"";position:absolute;left:-17px;top:50%;width:16px;height:1px;background:var(--g)}
+.vrow .tag{font:600 13px "JetBrains Mono",monospace;color:var(--c)}
+.vrow .if{color:var(--mute);font-size:13px}
+.vrow .d{color:var(--dim)}
+.vrow .d code{font-size:12.5px}
+@media(max-width:600px){.vl{grid-template-columns:minmax(0,1fr)}.vrow::before{display:none}.vrow{grid-template-columns:minmax(0,1fr) auto}.vrow .d{grid-column:1/-1}}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:stretch}
+.node{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px}
+.node>b{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk";font-size:15.5px;margin-bottom:10px}
+.node>b svg{color:var(--c)}
+.node ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.node li{margin:0;padding:8px 10px;border-radius:7px;background:#0a1224;border:1px solid var(--line);font-size:13.5px;color:var(--dim)}
+.node li code{font-size:12.5px}
+.pipe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:12.5px "JetBrains Mono",monospace;color:var(--g);text-align:center}
+.pipe::before{content:"";width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--g))}
+@media(max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}.pipe{flex-direction:row;padding:10px 0}.pipe::before{width:2px;height:22px;background:var(--g)}}
 
-    .logo {
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-    }
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 18px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px;white-space:nowrap}
+td{color:var(--dim)}td:first-child{color:var(--ink);font-weight:500}
+td.nd{color:var(--mute);font-style:italic}
+@media(max-width:640px){
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+ .stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--mute);font-size:12.5px;font-weight:400;font-style:normal}
+ .stack td:first-child{font-family:"Space Grotesk";font-size:16px}
+}
 
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-      padding: 0;
-      margin: 0;
-    }
-
-    .nav-links a {
-      color: #d4dcf2;
-      font-size: 0.98rem;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-    }
-
-    .hero {
-      padding: 3.2rem 0 1.5rem;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 2rem;
-      align-items: start;
-    }
-
-    .eyebrow {
-      margin: 0 0 0.7rem;
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2.4rem, 4vw, 4rem);
-      line-height: 1.05;
-    }
-
-    .subtitle {
-      margin: 1rem 0 1.2rem;
-      font-size: 1.12rem;
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .hero-text {
-      margin: 0 0 1.5rem;
-      color: var(--muted);
-      max-width: 700px;
-      font-size: 1.03rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .primary-btn,
-    .secondary-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 52px;
-      padding: 0.9rem 1.35rem;
-      border-radius: 14px;
-      font-weight: 800;
-      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
-    }
-
-    .primary-btn {
-      background: var(--button);
-      color: #091426;
-    }
-
-    .secondary-btn {
-      background: rgba(119, 188, 255, 0.08);
-      color: #d7e7ff;
-      border: 1px solid rgba(119, 188, 255, 0.16);
-    }
-
-    .primary-btn:hover,
-    .secondary-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .hero-card,
-    .content-card {
-      background: linear-gradient(180deg, rgba(19, 31, 54, 0.96), rgba(13, 24, 43, 0.98));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-card {
-      padding: 1.4rem;
-    }
-
-    .hero-card h2 {
-      margin: 0 0 1rem;
-      font-size: 1.25rem;
-    }
-
-    .meta-list {
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .meta-item {
-      padding: 0.9rem 1rem;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .meta-label {
-      display: block;
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.25rem;
-    }
-
-    .section {
-      padding: 2.2rem 0;
-    }
-
-    .section-heading {
-      margin-bottom: 1.1rem;
-    }
-
-    .section-label {
-      margin: 0 0 0.5rem;
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: clamp(1.6rem, 3vw, 2.5rem);
-    }
-
-    .content-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-
-    .content-card {
-      padding: 1.6rem;
-    }
-
-    .content-card h3 {
-      margin: 0 0 0.9rem;
-      font-size: 1.3rem;
-    }
-
-    .content-card p {
-      margin: 0 0 1rem;
-      color: var(--muted);
-    }
-
-    .content-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .bullet-list {
-      margin: 0;
-      padding-left: 1.2rem;
-      color: var(--muted);
-    }
-
-    .bullet-list li + li {
-      margin-top: 0.65rem;
-    }
-
-    .badge-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 1rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(121, 184, 255, 0.08);
-      border: 1px solid rgba(121, 184, 255, 0.14);
-      color: #dce8ff;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .full-card {
-      padding: 1.7rem;
-    }
-
-    .two-col-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .mini-panel {
-      padding: 1rem;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .mini-panel h4 {
-      margin: 0 0 0.6rem;
-      font-size: 1rem;
-    }
-
-    .mini-panel p,
-    .mini-panel ul {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .mini-panel ul {
-      padding-left: 1.1rem;
-    }
-
-  .tool-card-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:1.8rem;
-    margin-top:2rem;
-    margin-bottom:1rem;
-  }
-    
-    .tool-card{
-      background:linear-gradient(
-          180deg,
-          rgba(19,31,54,0.96),
-          rgba(13,24,43,0.98)
-      );
-      border:1px solid var(--border);
-      border-radius:18px;
-      padding:1.6rem;
-      transition:transform .25s ease,
-                 border-color .25s ease,
-                 box-shadow .25s ease;
-    }
-    
-    .tool-card:hover{
-      transform:translateY(-6px);
-      border-color:var(--accent);
-      box-shadow:0 14px 35px rgba(0,0,0,.35);
-    }
-    
-    .tool-header{
-      display:flex;
-      align-items:center;
-      gap:.6rem;
-      margin-bottom:.3rem;
-    }
-    
-    .tool-icon{
-      font-size:1.4rem;
-    }
-    
-    .tool-card h3{
-      margin:0;
-      font-size:1.1rem;
-    }
-    
-    .tool-role{
-      margin:.3rem 0 .7rem;
-      color:var(--muted);
-      font-size:.95rem;
-    }
-    
-    .tool-features{
-      margin:0;
-      padding-left:1.2rem;
-      color:var(--muted);
-      font-size:.92rem;
-    }
-    
-    .tool-features li + li{
-      margin-top:.35rem;
-    }
-
-    .screenshot-placeholder {
-      min-height: 240px;
-      border-radius: 20px;
-      border: 1px dashed rgba(132, 198, 255, 0.25);
-      background:
-        linear-gradient(180deg, rgba(20, 36, 63, 0.9), rgba(12, 24, 42, 0.96));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 1rem;
-    }
-
-    .site-footer {
-      min-height: 90px;
-      padding: 1.5rem 0 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    @media (max-width: 1100px){
-      .tool-card-grid{
-        grid-template-columns:repeat(2,1fr);
-      }
-    }
-    
-    @media (max-width: 600px){
-      .tool-card-grid{
-        grid-template-columns:1fr;
-      }
-    }
-      .container {
-        width: min(100%, calc(100% - 2rem));
-      }
-
-      .navbar {
-        min-height: auto;
-        padding: 1rem 0;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .nav-links {
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-
-      .site-footer {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(2,4,8,.9)}
+dialog img{display:block;max-width:96vw;max-height:86vh;border-radius:8px}
+dialog p{color:var(--dim);font-size:14px;text-align:center;margin:10px 0 0}
+dialog button{margin:10px auto 0;display:block;min-height:44px;padding:0 18px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+footer{padding:26px max(5vw,18px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="site-header">
-      <div class="container">
-        <nav class="navbar">
-          <a href="../index.html" class="logo">Eva Kamau</a>
+<nav class="top" aria-label="Breadcrumb"><div><a href="../index.html#projects"><i data-lucide="arrow-left"></i>Back to portfolio</a><span>Case study</span></div></nav>
 
-          <ul class="nav-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#projects" class="active">Projects</a></li>
-            <li><a href="../index.html#skills">Skills</a></li>
-            <li><a href="../index.html#certifications">Certifications</a></li>
-            <li><a href="../index.html#contact">Contact</a></li>
-          </ul>
-        </nav>
-
-        <section class="hero">
-          <div>
-            <p class="eyebrow">Project</p>
-            <h1>SOC Infrastructure Lab</h1>
-            <p class="subtitle">Security monitoring, segmented networking, and practical defensive lab engineering</p>
-            <p class="hero-text">
-              This project focused on building a hands-on Security Operations Center lab
-              environment to strengthen practical skills in infrastructure, monitoring,
-              firewall configuration, vulnerability scanning, and systems administration.
-              The lab brought together multiple tools and systems into one environment
-              for testing, learning, and security analysis.
-            </p>
-
-            <div class="badge-group">
-              <span class="badge">pfSense</span>
-              <span class="badge">Splunk</span>
-              <span class="badge">OpenVAS</span>
-              <span class="badge">Ubuntu</span>
-              <span class="badge">Windows Server</span>
-              <span class="badge">Docker</span>
-              <span class="badge">Portainer</span>
-            </div>
-
-            <div class="hero-actions">
-              <a href="../index.html#projects" class="secondary-btn">Back to Portfolio</a>
-              <a href="#" class="primary-btn">GitHub Repo</a>
-            </div>
-          </div>
-
-          <aside class="hero-card">
-            <h2>Project Snapshot</h2>
-            <div class="meta-list">
-              <div class="meta-item">
-                <span class="meta-label">Project Type</span>
-                Security Lab / Infrastructure Project
-              </div>
-              <div class="meta-item">
-                <span class="meta-label">Focus</span>
-                Monitoring, networking, segmentation, and defensive workflows
-              </div>
-              <div class="meta-item">
-                <span class="meta-label">Key Systems</span>
-                pfSense, Splunk, OpenVAS, Ubuntu, Windows Server
-              </div>
-              <div class="meta-item">
-                <span class="meta-label">Main Outcome</span>
-                A practical lab for learning and demonstrating SOC-related infrastructure and security skills
-              </div>
-            </div>
-          </aside>
-        </section>
-      </div>
-    </header>
-
-    <main>
-      <section class="section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-label">Overview</p>
-            <h2>What this project is about</h2>
-          </div>
-
-          <div class="content-grid">
-            <article class="content-card">
-              <h3>Project Goal</h3>
-              <p>
-                The goal of this lab was to create a controlled technical environment
-                where I could work across infrastructure, networking, system setup,
-                security monitoring, and vulnerability assessment. Rather than focusing
-                on one tool in isolation, the project connected several systems into one
-                practical workflow.
-              </p>
-              <p>
-                This made the lab useful both for technical learning and for showing how
-                core defensive technologies work together inside a security-oriented
-                environment.
-              </p>
-            </article>
-
-            <article class="content-card">
-              <h3>What I Built</h3>
-              <ul class="bullet-list">
-                <li>A pfSense firewall setup with rules and network segmentation</li>
-                <li>Ubuntu systems for services, tooling, and administration</li>
-                <li>Windows Server components inside the lab environment</li>
-                <li>Splunk for log collection and monitoring workflows</li>
-                <li>OpenVAS for vulnerability scanning and analysis</li>
-                <li>Docker and Portainer for service deployment and management</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-label">Architecture</p>
-            <h2>How the lab was structured</h2>
-          </div>
-
-          <article class="content-card full-card">
-            <div class="two-col-list">
-              <div class="mini-panel">
-                <h4>Network Layer</h4>
-                <p>
-                  pfSense was used to manage network boundaries, firewall rules, and
-                  segmentation. VLAN-based separation supported clearer traffic control
-                  and helped create a more realistic defensive lab structure.
-                </p>
-              </div>
-
-              <div class="mini-panel">
-                <h4>Monitoring Layer</h4>
-                <p>
-                  Splunk served as the monitoring and analysis layer for lab visibility,
-                  enabling log ingestion, review, and security-focused observation.
-                </p>
-              </div>
-
-              <div class="mini-panel">
-                <h4>Scanning Layer</h4>
-                <p>
-                  OpenVAS added vulnerability assessment capability, allowing hosts and
-                  systems in the lab to be evaluated for exposure and weaknesses.
-                </p>
-              </div>
-
-              <div class="mini-panel">
-                <h4>Systems Layer</h4>
-                <p>
-                  Ubuntu and Windows Server were used as core systems inside the lab,
-                  with Docker and Portainer supporting deployment and service control.
-                </p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-label">Technologies</p>
-            <h2>Tools Used in the Lab</h2>
-          </div>
-          <div class="tool-card-grid">
-    
-            <div class="tool-card">
-              <div class="tool-header">
-                <span class="tool-icon">🛡️</span>
-                <h3>pfSense Firewall</h3>
-              </div>
-          
-              <p class="tool-role">
-                Network perimeter security and segmentation.
-              </p>
-          
-              <ul class="tool-features">
-                <li>Firewall rule configuration</li>
-                <li>VLAN segmentation</li>
-                <li>Traffic control and monitoring</li>
-              </ul>
-            </div>
-          
-            <div class="tool-card">
-              <div class="tool-header">
-                <span class="tool-icon">📊</span>
-                <h3>Splunk Monitoring</h3>
-              </div>
-          
-              <p class="tool-role">
-                Centralized logging and security monitoring platform.
-              </p>
-          
-              <ul class="tool-features">
-                <li>Log ingestion</li>
-                <li>Search and dashboards</li>
-                <li>Security event investigation</li>
-              </ul>
-            </div>
-          
-            <div class="tool-card">
-              <div class="tool-header">
-                <span class="tool-icon">🔎</span>
-                <h3>OpenVAS Scanner</h3>
-              </div>
-          
-              <p class="tool-role">
-                Vulnerability assessment across internal lab systems.
-              </p>
-          
-              <ul class="tool-features">
-                <li>Network vulnerability scanning</li>
-                <li>Host risk detection</li>
-                <li>Security reporting</li>
-              </ul>
-            </div>
-          
-            <div class="tool-card">
-              <div class="tool-header">
-                <span class="tool-icon">🐧</span>
-                <h3>Ubuntu Servers</h3>
-              </div>
-          
-              <p class="tool-role">
-                Linux infrastructure hosting services and tools.
-              </p>
-          
-              <ul class="tool-features">
-                <li>Service hosting</li>
-                <li>System administration</li>
-                <li>Linux infrastructure management</li>
-              </ul>
-            </div>
-          
-            <div class="tool-card">
-              <div class="tool-header">
-                <span class="tool-icon">🪟</span>
-                <h3>Windows Server</h3>
-              </div>
-          
-              <p class="tool-role">
-                Simulated enterprise systems for monitoring and testing.
-              </p>
-          
-              <ul class="tool-features">
-                <li>Enterprise infrastructure simulation</li>
-                <li>Windows administration</li>
-                <li>Log generation for monitoring</li>
-              </ul>
-            </div>
-          
-            <div class="tool-card">
-              <div class="tool-header">
-                <span class="tool-icon">🐳</span>
-                <h3>Docker & Portainer</h3>
-              </div>
-          
-              <p class="tool-role">
-                Containerized service deployment and management.
-              </p>
-          
-              <ul class="tool-features">
-                <li>Container orchestration</li>
-                <li>Service deployment</li>
-                <li>Portainer management interface</li>
-              </ul>
-            </div>      
-            
-          </div>
-        </div>
-      </section>
-      
-      <section class="section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-label">Key Learning</p>
-            <h2>What I learned from the build</h2>
-          </div>
-
-          <div class="content-grid">
-            <article class="content-card">
-              <h3>Technical Lessons</h3>
-              <ul class="bullet-list">
-                <li>How network segmentation improves visibility and control</li>
-                <li>How monitoring tools fit into a practical security workflow</li>
-                <li>How infrastructure and security decisions affect each other</li>
-                <li>How lab environments help translate theory into practical skill</li>
-              </ul>
-            </article>
-
-            <article class="content-card">
-              <h3>Why this project matters</h3>
-              <p>
-                This project reflects my interest in work that sits between
-                cybersecurity and infrastructure. It also demonstrates that I enjoy
-                building environments, not just using tools individually. That
-                combination is central to how I approach technical growth.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="section-label">Screenshots & Diagrams</p>
-            <h2>Visual project section</h2>
-          </div>
-
-          <div class="content-grid">
-            <article class="content-card">
-              <h3>Architecture Diagram</h3>
-              <div class="screenshot-placeholder">
-                Add your SOC lab architecture diagram here
-              </div>
-            </article>
-
-            <article class="content-card">
-              <h3>Lab Screenshot</h3>
-              <div class="screenshot-placeholder">
-                Add screenshots of pfSense, Splunk, OpenVAS, or the lab setup here
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
-        <p>© 2026 Eva Kamau</p>
-        <!-- <p>Built with HTML, CSS, and GitHub Pages.</p> -->
-      </div>
-    </footer>
+<header>
+  <div class="hwrap">
+    <h1>Home SOC lab: segmented network, centralised logging and vulnerability management</h1>
+    <p class="lede">I designed and built a self-contained security operations lab in VirtualBox to practise the defensive workflow end to end: control the network, collect logs in one place, find weaknesses, and keep attacker and target machines safely isolated. This case study covers the architecture, the decisions behind it, how each component was built, and what's still to do.</p>
+    <ul class="facts">
+      <li><b>pfSense 2.7.2</b><span>Firewall, router, DHCP</span></li>
+      <li><b>LAN + 3 VLANs</b><span>802.1Q on an isolated internal network</span></li>
+      <li><b>Splunk Enterprise</b><span>Windows logs via Universal Forwarder 9.3.0</span></li>
+      <li><b>OpenVAS / GVM 23.11</b><span>Vulnerability scanning from Kali</span></li>
+      <li><b>Docker 27.0.3</b><span>Containers managed with Portainer</span></li>
+    </ul>
   </div>
+  <div class="topo">
+    <svg viewBox="0 0 1100 420" role="img" aria-labelledby="topoT">
+      <title id="topoT">Lab topology. VirtualBox NAT provides internet to the pfSense WAN. The pfSense LAN, 10.10.1.254/24, sits on the isolated internal network intnet and carries the LAN and VLANs 10, 20 and 30. The Docker host 10.10.1.6 is on the LAN; the Windows 10 PC 10.10.30.8 is on VLAN30.</title>
+      <defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a32"/><stop offset="1" stop-color="#0b1f1c"/></linearGradient></defs>
+      <g font-family="Inter,sans-serif" font-size="13" fill="#a8b3c4">
+        <rect x="455" y="8" width="190" height="46" rx="10" fill="#0d1426" stroke="#1a2640"/>
+        <text x="550" y="29" text-anchor="middle" fill="#e7ecf3" font-weight="600">Internet</text>
+        <text x="550" y="45" text-anchor="middle">via VirtualBox NAT</text>
+        <path d="M550 54V90" stroke="#38d6ff" stroke-width="2" stroke-dasharray="4 4"/>
+        <text x="562" y="78">WAN em0 · DHCP</text>
+        <rect x="430" y="90" width="240" height="68" rx="12" fill="url(#pf)" stroke="#2ef2a0"/>
+        <text x="550" y="118" text-anchor="middle" fill="#e7ecf3" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="600">pfSense 2.7.2</text>
+        <text x="550" y="140" text-anchor="middle" fill="#2ef2a0">Firewall · router · DHCP</text>
+        <path d="M550 158V196" stroke="#2ef2a0" stroke-width="2"/>
+        <text x="562" y="182">LAN em1 · 10.10.1.254/24 · internal network "intnet"</text>
+        <path d="M137 196H963" stroke="#2ef2a0" stroke-width="2"/>
+        <g stroke="#2ef2a0" stroke-width="2"><path d="M137 196V226"/><path d="M412 196V226"/><path d="M688 196V226"/><path d="M963 196V226"/></g>
+        <rect x="20" y="226" width="235" height="140" rx="12" fill="#0f1b33" stroke="#1a2640"/>
+        <text x="38" y="252" fill="#e7ecf3" font-weight="600" font-size="15">LAN</text><text x="38" y="271" font-family="JetBrains Mono,monospace" font-size="12" fill="#38d6ff">10.10.1.0/24</text>
+        <text x="38" y="300">Ubuntu Docker host</text><text x="38" y="320" font-family="JetBrains Mono,monospace" font-size="12">10.10.1.6 · Portainer :9443</text>
+        <rect x="295" y="226" width="235" height="140" rx="12" fill="#0f1b33" stroke="#1a2640"/>
+        <text x="313" y="252" fill="#e7ecf3" font-weight="600" font-size="15">VLAN10 · OPT1</text><text x="313" y="271" font-family="JetBrains Mono,monospace" font-size="12" fill="#38d6ff">10.10.10.0/24</text>
+        <text x="313" y="300">DHCP pool .50 – .100</text>
+        <rect x="570" y="226" width="235" height="140" rx="12" fill="#0f1b33" stroke="#1a2640"/>
+        <text x="588" y="252" fill="#e7ecf3" font-weight="600" font-size="15">VLAN20 · OPT2</text><text x="588" y="271" font-family="JetBrains Mono,monospace" font-size="12" fill="#38d6ff">tag 20 on em1</text>
+        <rect x="845" y="226" width="235" height="140" rx="12" fill="#0f1b33" stroke="#38d6ff"/>
+        <text x="863" y="252" fill="#e7ecf3" font-weight="600" font-size="15">VLAN30 · OPT3</text><text x="863" y="271" font-family="JetBrains Mono,monospace" font-size="12" fill="#38d6ff">tag 30 on em1</text>
+        <text x="863" y="300">Windows 10 PC</text><text x="863" y="320" font-family="JetBrains Mono,monospace" font-size="12">10.10.30.8 · scan target</text>
+        <text x="20" y="400" fill="#6f7c93" font-size="12.5">Also on the internal network (segment not recorded): Kali Linux, Metasploitable 2, Windows Server 2022, Splunk server, Debian 12.</text>
+      </g>
+    </svg>
+    <p>Architecture at a glance. A host appears on a specific segment only where my build evidence confirms it.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <details class="toc" id="toc" open>
+    <summary><b>On this page</b><span id="tocCur">Overview</span></summary>
+    <nav class="list" id="tocList" aria-label="Case study sections"></nav>
+  </details>
+
+  <article id="art">
+
+  <div class="part" data-part="Infrastructure and network design">Infrastructure and network design</div>
+
+  <section class="stage" id="virtualbox">
+    <h2><span class="sn">01</span>VirtualBox network design</h2>
+    <p class="why">The first design goal was isolation: lab traffic, including attack traffic and deliberately vulnerable hosts, must never reach my home network.</p>
+    <p>Every lab VM attaches to a VirtualBox <strong>Internal Network</strong> named <code>intnet</code>. An internal network only connects VMs to each other, not to the host or the physical LAN. The only path out is through the pfSense VM, which has a second adapter on VirtualBox NAT for internet access.</p>
+    <p>This puts a single, inspectable choke point between the lab and the outside world. All routing and filtering decisions then live in one place, pfSense.</p>
+    <figure><button type="button"><img src="../img/vbox-intnet.jpg" alt="VirtualBox network settings for the pfSense VM: Adapter 2 attached to Internal Network named intnet" loading="lazy" width="632" height="479" style="max-height:340px"></button><figcaption><b>pfSense adapter 2</b> attached to the internal network <code>intnet</code>, which every lab VM shares.</figcaption></figure>
+  </section>
+
+  <section class="stage" id="pfsense">
+    <h2><span class="sn">02</span>pfSense firewall and routing</h2>
+    <p class="why">pfSense is the lab's gateway: it routes between segments, hands out addresses, and enforces firewall policy. I chose it because it's a widely deployed open-source firewall with a full web interface, which makes the configuration easy to inspect and reproduce.</p>
+    <p>I installed pfSense 2.7.2 using the guided ZFS install, then did the initial setup from the console:</p>
+    <ul>
+      <li><strong>WAN:</strong> <code>em0</code>, addressed by DHCP from VirtualBox NAT.</li>
+      <li><strong>LAN:</strong> <code>em1</code>, static <code>10.10.1.254/24</code> on the internal network.</li>
+      <li><strong>DHCP:</strong> enabled on the LAN for <code>10.10.1.50 – 10.10.1.100</code>.</li>
+      <li><strong>Management:</strong> kept the web configurator on HTTPS and finished the setup wizard from Kali at <code>https://10.10.1.254</code>.</li>
+    </ul>
+    <figure><button type="button"><img src="../img/pfsense-lan.jpg" alt="pfSense console: DHCP enabled on LAN with range 10.10.1.50 to 10.10.1.100, LAN address set to 10.10.1.254/24, web configurator kept on HTTPS" loading="lazy" width="719" height="452" style="max-height:360px"></button><figcaption><b>Console setup:</b> the LAN is set to <code>10.10.1.254/24</code> with a DHCP range, and pfSense confirms the web configurator URL.</figcaption></figure>
+  </section>
+
+  <section class="stage" id="vlans">
+    <h2><span class="sn">03</span>Network segmentation with VLANs</h2>
+    <p class="why">A flat network lets any compromised host reach every other host. I segmented the lab with 802.1Q VLANs so that attackers, servers and endpoints can be separated and the traffic between them controlled at the firewall.</p>
+    <p>All three VLANs are trunked on the LAN interface <code>em1</code>. Each one becomes its own pfSense interface with its own subnet, DHCP scope and rule set.</p>
+    <div class="dg" role="img" aria-label="Segmentation diagram: em1 carries VLAN tags 10, 20 and 30, assigned to OPT1, OPT2 and OPT3. VLAN10 uses 10.10.10.0/24 with DHCP .50 to .100. VLAN30 contains the Windows 10 PC at 10.10.30.8.">
+      <div class="vl">
+        <div class="trunk"><b>em1 · LAN</b><span>802.1Q parent on <code>intnet</code><br>untagged: 10.10.1.0/24</span></div>
+        <div class="vrows">
+          <div class="vrow"><span class="tag">VLAN 10</span><span class="if">OPT1</span><span class="d"><code>10.10.10.0/24</code> · DHCP .50 – .100</span></div>
+          <div class="vrow"><span class="tag">VLAN 20</span><span class="if">OPT2</span><span class="d">Own subnet, DHCP pool and rules</span></div>
+          <div class="vrow"><span class="tag">VLAN 30</span><span class="if">OPT3</span><span class="d">Windows 10 PC <code>10.10.30.8</code></span></div>
+        </div>
+      </div>
+      <p class="cap">VLAN parent, tags and interface assignments as configured in pfSense.</p>
+    </div>
+    <h3>Configuration</h3>
+    <ol>
+      <li><strong>Interfaces › VLANs:</strong> created tags 10, 20 and 30 with <code>em1</code> as the parent interface.</li>
+      <li><strong>Interfaces › Assignments:</strong> mapped them to OPT1, OPT2 and OPT3, enabled each and gave it a static gateway address.</li>
+      <li><strong>Services › DHCP Server:</strong> added an address pool per VLAN, for example <code>10.10.10.50 – 10.10.10.100</code> on VLAN10.</li>
+      <li><strong>Firewall › Rules:</strong> new pfSense interfaces block everything by default, so I copied the LAN's default allow rule to each VLAN as a working baseline and applied the changes.</li>
+    </ol>
+    <div class="pair">
+      <figure><button type="button"><img src="../img/pfsense-vlans.jpg" alt="pfSense Interfaces VLANs page listing tags 10, 20 and 30 on em1" loading="lazy" width="1366" height="689"></button><figcaption><b>VLANs 10, 20, 30</b> on parent <code>em1</code>.</figcaption></figure>
+      <figure><button type="button"><img src="../img/pfsense-assign.jpg" alt="pfSense interface assignments: WAN em0, LAN em1, OPT1 to OPT3 mapped to VLAN 10, 20 and 30" loading="lazy" width="1366" height="690"></button><figcaption><b>Assignments:</b> each VLAN becomes OPT1–OPT3.</figcaption></figure>
+    </div>
+    <figure><button type="button"><img src="../img/vlan-dhcp.jpg" alt="pfSense DHCP primary address pool: subnet 10.10.10.0/24, range 10.10.10.50 to 10.10.10.100" loading="lazy" width="1146" height="287"></button><figcaption><b>VLAN10 DHCP scope:</b> subnet <code>10.10.10.0/24</code>, pool <code>.50 – .100</code>.</figcaption></figure>
+    <figure><button type="button"><img src="../img/pfsense-rules.jpg" alt="pfSense LAN rules: anti-lockout rule and default allow LAN to any rules for IPv4 and IPv6" loading="lazy" width="1366" height="690"></button><figcaption><b>Baseline LAN rules</b> (anti-lockout plus allow-any), copied to each VLAN. Tightening these is listed under <a href="#future">future improvements</a>.</figcaption></figure>
+  </section>
+
+  <div class="part" data-part="Lab machines and services">Lab machines and services</div>
+
+  <section class="stage" id="kali">
+    <h2><span class="sn">04</span>Kali Linux workstation</h2>
+    <p>Kali Linux has three jobs in the lab. It's the <strong>attacker</strong> for testing the vulnerable targets, the <strong>admin workstation</strong> for managing pfSense and Portainer through their web interfaces, and the <strong>scanner host</strong> for OpenVAS (<a href="#openvas">section 10</a>).</p>
+    <p>Concentrating offensive and admin tooling on one machine keeps the target hosts clean and makes it clear where test traffic comes from.</p>
+  </section>
+
+  <section class="stage" id="docker">
+    <h2><span class="sn">05</span>Ubuntu container host: Docker and Portainer</h2>
+    <p class="why">I added a container host so lab services can be deployed quickly and thrown away cleanly, without building a new VM each time.</p>
+    <p>The host is Ubuntu Server at <code>10.10.1.6</code> on the LAN. I installed Docker Engine from Docker's official repository rather than Ubuntu's <code>docker.io</code> package, to get the current release and verify packages with Docker's signing key.</p>
+    <h3>Install Docker Engine</h3>
+    <p>Remove conflicting packages, trust Docker's GPG key, add the repository, install the engine, and confirm it works with a test container:</p>
+<div class="code" data-lang="bash"><pre><code># remove packages that conflict with Docker Engine
+for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done
+
+# add Docker's official GPG key
+sudo apt-get update
+sudo apt-get install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# add the repository to apt sources
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# install Docker Engine and plugins
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+# verify the install
+sudo docker run hello-world
+sudo docker ps</code></pre></div>
+    <h3>Deploy Portainer</h3>
+    <p>Portainer gives a web interface for managing containers. Its data lives in a named volume so it survives container restarts, and mounting the Docker socket lets it manage the local engine:</p>
+<div class="code" data-lang="bash"><pre><code>docker volume create portainer_data
+
+docker run -d -p 8000:8000 -p 9443:9443 --name portainer --restart=always \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v portainer_data:/data portainer/portainer-ce:latest</code></pre></div>
+    <div class="trouble">
+      <h3><i data-lucide="wrench"></i>Troubleshooting: Portainer setup timeout</h3>
+      <p>As a security measure, Portainer locks a new instance if no admin account is created shortly after first start. My browser showed "Your Portainer instance timed out" before I'd finished. Restarting the container reopened the setup window:</p>
+<div class="code" data-lang="bash"><pre><code>sudo docker restart portainer</code></pre></div>
+      <p>I then created the admin account and connected to the local Docker environment.</p>
+    </div>
+    <div class="pair">
+      <figure><button type="button"><img src="../img/portainer-env.jpg" alt="Portainer dashboard for the local environment: Docker standalone 27.0.3, 2 containers (1 running, 1 stopped), 2 images, 1 volume" loading="lazy" width="1366" height="686"></button><figcaption><b>Connected:</b> local Docker 27.0.3, two containers, one volume.</figcaption></figure>
+      <figure><button type="button"><img src="../img/portainer.jpg" alt="Portainer container list: portainer running, hello-world test container exited" loading="lazy" width="1366" height="688"></button><figcaption><b>Containers:</b> Portainer running; the hello-world test has exited as expected.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="stage" id="metasploitable">
+    <h2><span class="sn">06</span>Metasploitable 2 vulnerable target</h2>
+    <p>Metasploitable 2 is a deliberately vulnerable Linux VM made for security training. It gives the lab a known-weak target for attack practice and for checking that scanners detect real issues.</p>
+    <p>I imported it as a VirtualBox VM on the internal network. Because the internal network has no direct route to my home network, its vulnerable services are never exposed outside the lab.</p>
+  </section>
+
+  <section class="stage" id="windows">
+    <h2><span class="sn">07</span>Windows hosts</h2>
+    <p>Most enterprise environments are Windows-heavy, so the lab needs Windows machines to produce realistic event logs and scan targets. I installed two:</p>
+    <ul>
+      <li><strong>Windows Server 2022</strong> (Standard Evaluation).</li>
+      <li><strong>Windows 10</strong> as a user endpoint, on VLAN30 at <code>10.10.30.8</code>. It's the target of the OpenVAS scan in section 10.</li>
+    </ul>
+  </section>
+
+  <section class="stage" id="debian">
+    <h2><span class="sn">08</span>Debian 12</h2>
+    <p>I added a Debian 12.5 VM (2 GB RAM, 25 GB disk) as an additional Linux host in the lab.</p>
+  </section>
+
+  <div class="part" data-part="Security monitoring">Security monitoring</div>
+
+  <section class="stage" id="splunk">
+    <h2><span class="sn">09</span>Splunk Enterprise and Universal Forwarder</h2>
+    <p class="why">Detection starts with visibility. Splunk gives the lab one place to collect, index and search logs, so activity on the Windows hosts can be investigated without logging in to each machine.</p>
+    <p>The design follows a standard forwarder-to-indexer pattern. A lightweight Universal Forwarder on the Windows host ships event logs over TCP to a Splunk Enterprise server, which receives them on a dedicated port and stores them in their own index.</p>
+    <div class="dg" role="img" aria-label="Log flow: Windows event logs are collected by Splunk Universal Forwarder 9.3.0 and sent over TCP port 9997 to Splunk Enterprise, which receives on port 9997 and stores the data in the wineventlog index for searching.">
+      <div class="flow">
+        <div class="node"><b><i data-lucide="monitor"></i>Windows host</b><ol><li>Windows event logs</li><li>Universal Forwarder 9.3.0</li></ol></div>
+        <div class="pipe"><span>TCP 9997</span></div>
+        <div class="node"><b><i data-lucide="database"></i>Splunk Enterprise</b><ol><li>Receiving port <code>9997</code></li><li>Index <code>wineventlog</code></li><li>Search and analysis</li></ol></div>
+      </div>
+      <p class="cap">Log pipeline as configured. The Splunk server runs on Ubuntu.</p>
+    </div>
+    <h3>Prepare the Splunk server</h3>
+    <p>Splunk runs on an Ubuntu VM. I installed a desktop environment to use the Splunk web interface locally, and set Splunk to start on boot so log collection resumes after a restart:</p>
+<div class="code" data-lang="bash"><pre><code># install a desktop environment for local access to Splunk Web
+sudo apt install tasksel
+sudo tasksel install ubuntu-desktop
+sudo reboot
+
+# start Splunk automatically at boot
+sudo /opt/splunk/bin/splunk enable boot-start</code></pre></div>
+    <h3>Receive and index the data</h3>
+    <ul>
+      <li><strong>Receiving:</strong> Settings › Forwarding and receiving › Configure receiving. I added TCP <code>9997</code>, the standard forwarder port, and confirmed it shows as enabled.</li>
+      <li><strong>Index:</strong> Settings › Indexes › New Index. I created <code>wineventlog</code> (Events type) so Windows logs stay separate from Splunk's internal data and can be searched with <code>index=wineventlog</code>.</li>
+    </ul>
+    <div class="pair">
+      <figure><button type="button"><img src="../img/splunk-port.jpg" alt="Splunk Receive data page: port 9997 successfully saved and enabled" loading="lazy" width="1297" height="644"></button><figcaption><b>Port 9997</b> saved and enabled for receiving.</figcaption></figure>
+      <figure><button type="button"><img src="../img/splunk-index.jpg" alt="Splunk New Index dialog with index name wineventlog and Events data type" loading="lazy" width="802" height="441"></button><figcaption><b>Index <code>wineventlog</code></b> created for Windows events.</figcaption></figure>
+    </div>
+    <h3>Install the Universal Forwarder</h3>
+    <p>On Windows I downloaded the 64-bit Universal Forwarder MSI (version 9.3.0) and ran the installer. During setup I created the forwarder's local admin account and set the receiving indexer to the Splunk VM's IP address, so the forwarder sends to the server configured above.</p>
+  </section>
+
+  <div class="part" data-part="Vulnerability management">Vulnerability management</div>
+
+  <section class="stage" id="openvas">
+    <h2><span class="sn">10</span>OpenVAS vulnerability scanning</h2>
+    <p class="why">Monitoring shows what is happening; vulnerability scanning shows what could happen. OpenVAS (Greenbone Community Edition) adds proactive discovery of weaknesses on lab hosts.</p>
+    <p>I installed it on Kali from the distribution packages, which pull in the full Greenbone Vulnerability Management (GVM) stack, then checked the installation with GVM's verification tool:</p>
+<div class="code" data-lang="bash"><pre><code>sudo apt install openvas   # resolves to the gvm package and its dependencies
+sudo gvm-check-setup</code></pre></div>
+    <div class="trouble">
+      <h3><i data-lucide="wrench"></i>Troubleshooting: PostgreSQL collation mismatch</h3>
+      <p><code>gvm-check-setup</code> failed because PostgreSQL 16.1 reported that its database had been created with collation version 2.37 while the operating system now provided 2.40. As a result, the GVM database setup was incomplete.</p>
+      <p>I refreshed the collation version as PostgreSQL's hint advised, then recreated the GVM database:</p>
+<div class="code" data-lang="bash"><pre><code>sudo -u postgres psql
+postgres=# ALTER DATABASE postgres REFRESH COLLATION VERSION;
+NOTICE:  changing version from 2.37 to 2.40
+postgres=# \q
+
+sudo runuser -u postgres -- /usr/share/gvm/create-postgresql-database</code></pre></div>
+      <p>Re-running the check then passed every step:</p>
+<div class="code" data-lang="output"><pre><code>Step 6: Checking Greenbone Security Assistant (GSA) ...
+        OK: Greenbone Security Assistant is present in version 22.11.0~git.
+Step 7: Checking if GVM services are up and running ...
+        OK: gvmd service is active.
+        OK: gsad service is active.
+Step 8: Checking few other requirements...
+        OK: nmap is present.
+        WARNING: Your password policy is empty.
+Step 9: Checking greenbone-security-assistant...
+        OK: greenbone-security-assistant is installed
+
+It seems like your GVM-23.11.0 installation is OK.</code></pre></div>
+    </div>
+    <h3>Define a target and scan</h3>
+    <p>With the services running (<code>sudo gvm-start</code>), I signed in to the Greenbone Security Assistant at <code>https://localhost:9392</code> on Kali:</p>
+    <ol>
+      <li><strong>Configuration › Targets:</strong> created a target named <em>Windows 10 PC</em> for host <code>10.10.30.8</code> on VLAN30, using the <em>All IANA assigned TCP</em> port list and the default alive test.</li>
+      <li><strong>Scans › Tasks:</strong> created a scan task against that target.</li>
+    </ol>
+    <div class="pair">
+      <figure><button type="button"><img src="../img/openvas-target.jpg" alt="OpenVAS New Target form: name Windows 10 PC, host 10.10.30.8, port list All IANA assigned TCP" loading="lazy" width="799" height="515"></button><figcaption><b>Scan target</b> defined for the Windows 10 PC on VLAN30.</figcaption></figure>
+      <figure><button type="button"><img src="../img/gsa-dashboard.jpg" alt="Greenbone Security Assistant dashboard" loading="lazy" width="1366" height="631"></button><figcaption><b>Greenbone Security Assistant</b> running on Kali at port 9392.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="part" data-part="Summary">Summary</div>
+
+  <section class="stage" id="inventory">
+    <h2><span class="sn">11</span>Lab inventory</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Machine</th><th>OS / platform</th><th>Role</th><th>Network placement</th></tr></thead>
+      <tbody id="inv"></tbody>
+    </table></div>
+    <p style="font-size:14px;color:var(--mute)">"Not recorded" means the build evidence doesn't confirm which segment the machine sits on.</p>
+  </section>
+
+  <section class="stage" id="future">
+    <h2><span class="sn">12</span>Limitations and future improvements</h2>
+    <p>The lab's foundation is in place: segmented networking, a working SIEM pipeline and a functioning vulnerability scanner. Several hardening and detection steps are still future work:</p>
+    <ul>
+      <li><strong>Replace the default pfSense administrator credentials.</strong> The web interface still warns that the admin password is the default.</li>
+      <li><strong>Refine inter-VLAN firewall rules using least privilege.</strong> Each VLAN currently uses the baseline allow-any rule. The next step is to allow only the flows each segment needs, such as endpoints reaching the Splunk receiving port.</li>
+      <li><strong>Develop Splunk searches and alerts</strong> on the <code>wineventlog</code> data, for example for failed logons and new service installations.</li>
+      <li><strong>Generate controlled security events and investigate what the SIEM detects.</strong> I'll run attacks from Kali against the lab targets and compare what Splunk captures with what actually happened.</li>
+    </ul>
+    <p>I'll also document OpenVAS scan results and remediation once scans have run against the lab targets, and set a GVM password policy (flagged by <code>gvm-check-setup</code>).</p>
+  </section>
+  </article>
+</div>
+
+<dialog id="lb" aria-label="Enlarged screenshot"><img alt=""><p id="lbc"></p><button type="button" id="lbx">Close</button></dialog>
+<footer><a href="../index.html#projects">Back to portfolio</a></footer>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* inventory */
+const ND="Not recorded";
+const INV=[
+ ["pfSense","pfSense CE 2.7.2","Firewall, router, DHCP server, VLAN gateway","WAN: VirtualBox NAT · LAN: 10.10.1.254/24 · gateway for VLAN10/20/30"],
+ ["Kali Linux","Kali Linux","Attacker, admin workstation, OpenVAS / GVM 23.11 host",ND],
+ ["Docker host","Ubuntu Server · Docker 27.0.3 · Portainer CE 2.19.5","Container host",  "LAN · 10.10.1.6"],
+ ["Metasploitable 2","Linux (intentionally vulnerable)","Vulnerable target",ND],
+ ["Windows Server","Windows Server 2022 Standard Evaluation","Windows server host",ND],
+ ["Windows 10 PC","Windows 10","User endpoint, OpenVAS scan target","VLAN30 · 10.10.30.8"],
+ ["Splunk server","Ubuntu · Splunk Enterprise","SIEM: receives on TCP 9997, index wineventlog",ND],
+ ["Debian","Debian 12.5 (2 GB RAM, 25 GB disk)","Additional Linux host",ND]
+];
+const H=["Machine","OS / platform","Role","Network placement"];
+document.getElementById("inv").innerHTML=INV.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${H[i]}"${c===ND?' class="nd"':""}>${esc(c)}</td>`).join("")}</tr>`).join("");
+
+/* syntax highlighting */
+const KW=/^(sudo|docker|apt-get|apt|echo|curl|for|in|do|done|install|chmod|tee|tasksel|reboot|runuser|psql|gvm-setup|gvm-check-setup|gvm-start)$/;
+const tok=/(#[^\n]*)|("(?:[^"\\]|\\.)*")|(\$\([^)]*\)|\$[A-Za-z_]\w*)|((?:^|(?<=\s))--?[A-Za-z][\w-]*)|([A-Za-z][\w.-]*)/gm;
+const hlBash=src=>src.split("\n").map(line=>{
+  if(/^postgres=#/.test(line)||/^(NOTICE|ALTER)/.test(line)){
+    return line.replace(/^(postgres=#)(.*)$/,(m,a,b)=>`\u0000p${a}\u0001${b}`).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace("\u0000p",'<span class="t-p">').replace("\u0001","</span>");
+  }
+  let out="",last=0,m,first=true;tok.lastIndex=0;
+  while((m=tok.exec(line))){
+    out+=esc(line.slice(last,m.index));
+    const t=m[0];let cls="";
+    if(m[1])cls="t-c";else if(m[2])cls="t-s";else if(m[3])cls="t-v";else if(m[4])cls="t-f";
+    else if(m[5]&&KW.test(t))cls="t-k";
+    out+=cls?`<span class="${cls}">${esc(t)}</span>`:esc(t);
+    last=m.index+t.length;if(m.index===tok.lastIndex)tok.lastIndex++;
+  }
+  return out+esc(line.slice(last));
+}).join("\n");
+const hlOut=src=>src.split("\n").map(l=>{
+  const e=esc(l);
+  if(/^\s*OK:/.test(l)||/installation is OK/.test(l))return `<span class="t-ok">${e}</span>`;
+  if(/WARNING|ERROR/.test(l))return `<span class="t-w">${e}</span>`;
+  if(/^Step/.test(l))return `<span class="t-f">${e}</span>`;
+  return e;
+}).join("\n");
+document.querySelectorAll(".code").forEach(b=>{
+  const code=b.querySelector("code"),raw=code.textContent,lang=b.dataset.lang||"bash";
+  code.innerHTML=lang==="output"?hlOut(raw):hlBash(raw);
+  const bar=document.createElement("div");bar.className="lbl";
+  bar.innerHTML=`<span>${lang==="output"?"output":"bash"}</span>`;
+  const btn=document.createElement("button");btn.type="button";btn.className="copy";btn.textContent="Copy";
+  btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(raw);btn.textContent="Copied"}catch(e){btn.textContent="Select to copy"}setTimeout(()=>btn.textContent="Copy",1800)});
+  bar.appendChild(btn);b.prepend(bar);
+});
+
+/* table of contents */
+const toc=document.getElementById("toc"),list=document.getElementById("tocList"),cur=document.getElementById("tocCur");
+const secs=[...document.querySelectorAll("section.stage")];
+let html="",lastPart=null;
+secs.forEach(s=>{
+  let p=s.previousElementSibling;while(p&&!p.classList.contains("part")&&!p.matches("section.stage"))p=p.previousElementSibling;
+  if(p&&p.classList.contains("part")&&p!==lastPart){html+=`<div class="grp">${esc(p.dataset.part)}</div>`;lastPart=p}
+  const n=s.querySelector(".sn").textContent,t=[...s.querySelector("h2").childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join("").trim();
+  s.dataset.title=t;
+  html+=`<a href="#${s.id}"><i>${esc(n)}</i><span>${esc(t)}</span></a>`;
+});
+list.innerHTML=html;
+const links=[...list.querySelectorAll("a")];
+const mq=matchMedia("(max-width:900px)");
+const syncOpen=()=>{if(mq.matches)toc.removeAttribute("open");else toc.setAttribute("open","")};
+syncOpen();mq.addEventListener("change",syncOpen);
+toc.addEventListener("toggle",()=>{if(!mq.matches&&!toc.open)toc.open=true});
+links.forEach(a=>a.addEventListener("click",()=>{if(mq.matches)toc.open=false}));
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  links.forEach(a=>{const on=a.getAttribute("href")==="#"+e.target.id;a.classList.toggle("on",on);if(on){cur.textContent=e.target.dataset.title;if(!mq.matches)a.scrollIntoView({block:"nearest"})}});
+}),{rootMargin:"-30% 0px -65% 0px"});
+secs.forEach(s=>so.observe(s));
+
+/* lightbox */
+const lb=document.getElementById("lb"),li=lb.querySelector("img"),lc=document.getElementById("lbc");
+document.querySelectorAll("figure button").forEach(b=>b.addEventListener("click",()=>{
+  const i=b.querySelector("img");li.src=i.src;li.alt=i.alt;lc.textContent=b.parentElement.querySelector("figcaption")?.textContent||"";
+  try{lb.showModal()}catch(e){}
+}));
+document.getElementById("lbx").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+
+if(window.lucide)lucide.createIcons();
+}
+</script>
 </body>
 </html>

@@ -1,489 +1,565 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eva Kamau Portfolio</title>
-<meta name="description" content="Eva Kamau, cybersecurity, QA and DevSecOps professional in Nairobi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eva Kamau</title>
+<meta name="description" content="Cybersecurity and DevSecOps portfolio: penetration testing, QA, application security, cloud and infrastructure security, monitoring and automation.">
+<meta property="og:title" content="Eva Kamau">
+<meta property="og:description" content="I build, test, monitor and secure technical systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, cinematic but calm; a personal site, never a dashboard.
+   IDEA: the opening title sequence of a heist film where the "heist" is a secure delivery pipeline.
+   PICTURE: a live terminal that types the intro over a drifting network-topology field, with the pipeline strip beneath.
+   COLOUR and TYPE: black/midnight navy ground, emerald #2ef2a0 for action, cyan #38d6ff for detail; Space Grotesk titles, Inter body, JetBrains Mono only inside terminal and tags.
+   LAYOUT: full-bleed bands, content to 1180px; hero stacks terminal under headline below 900px. */
+:root{color-scheme:dark;--bg:#05070b;--bg2:#0a1020;--panel:#0d1426;--line:#1a2640;--ink:#e7ecf3;--dim:#9aa6b8;--mute:#6b7890;--g:#2ef2a0;--c:#38d6ff;--gs:rgba(46,242,160,.14);--cs:rgba(56,214,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.01em}
+h3{font-size:19px;line-height:1.25}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,110px) max(5vw,18px);position:relative}
+.lede{color:var(--dim);max-width:62ch;font-size:17px;margin:14px 0 0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+svg.lucide{width:20px;height:20px;stroke-width:1.75;flex:none}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--g);color:#001;padding:10px 14px;border-radius:8px;z-index:99}.skip:focus{left:12px}
+.ph{border:1px dashed rgba(56,214,255,.55);color:var(--c);background:rgba(56,214,255,.06);border-radius:6px;padding:0 6px;font-style:normal}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(5,7,11,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(26,38,64,.7)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+.brand b{color:var(--g)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;color:var(--dim);font-size:15px;padding:10px 12px;border-radius:8px;transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--panel)}
+@media(max-width:760px){.links a:not(.k){display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);transition:transform .2s,box-shadow .25s,border-color .2s,background .2s;cursor:pointer;font-size:15px;background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 8px 26px -10px var(--c)}
+.btn.pri{background:var(--g);color:#02140c;border-color:var(--g)}
+.btn.pri:hover{box-shadow:0 10px 34px -8px var(--g)}
+
+/* hero */
+.hero{min-height:calc(100vh - 60px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(1200px 600px at 85% 10%,rgba(56,214,255,.10),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(46,242,160,.08),transparent 60%),linear-gradient(180deg,#05070b,#070c18)}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(56,214,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,214,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center;width:100%}
+.hero h1{font-size:clamp(38px,5.4vw,64px);letter-spacing:-.02em}
+.hero h1 span{color:var(--g)}
+.who{display:flex;align-items:center;gap:10px;color:var(--dim);margin-bottom:18px;font-size:15px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px var(--gs);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.term{background:rgba(8,12,22,.88);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px -30px rgba(56,214,255,.35),0 0 0 1px rgba(46,242,160,.05) inset;overflow:hidden}
+.term .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--mute);font:13px "JetBrains Mono",monospace}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#1f2a44}.term .bar i:first-child{background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:auto}
+.term pre{margin:0;padding:20px 20px 24px;min-height:300px;font:14px/1.75 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--dim)}
+.term .p{color:var(--g)}.term .o{color:var(--ink)}.term .h{color:var(--c)}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--g);vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.pipe{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pipe .st{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(13,20,38,.7);font-size:14px;color:var(--dim)}
+.pipe .st.me{color:var(--ink);border-color:rgba(46,242,160,.45);background:rgba(46,242,160,.07)}
+.pipe .st.me svg{color:var(--g)}
+.pipe .ar{color:var(--mute);width:16px;height:16px}
+.pipe small{color:var(--mute);font-size:13px;margin-left:6px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto}.term pre{min-height:250px;font-size:13px}}
+
+/* about */
+.about{background:var(--bg2)}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about p{color:var(--dim);font-size:17px}
+.trio{display:grid;gap:14px}
+.trio div{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.trio svg{color:var(--c);margin-top:3px}
+.trio b{display:block;font-family:"Space Grotesk";font-size:17px}
+.trio span{color:var(--dim);font-size:15px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:40px}
+.sk{padding:24px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel),rgba(13,20,38,.4));transition:border-color .25s,transform .25s}
+.sk:hover{border-color:rgba(56,214,255,.5);transform:translateY(-3px)}
+.sk header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ic{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--cs);color:var(--c);flex:none;transition:transform .3s,box-shadow .3s}
+.sk:hover .ic{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 22px -4px var(--c)}
+.sk p{color:var(--dim);font-size:15px;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tags li{font:13px/1 "JetBrains Mono",monospace;padding:7px 10px;border-radius:6px;background:#0a1224;border:1px solid var(--line);color:var(--ink)}
+.tags li.l{color:var(--c);border-style:dashed}
+
+/* projects */
+.projects{background:linear-gradient(180deg,#05070b,#081022 40%,#05070b)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font:500 14px "JetBrains Mono",monospace;cursor:pointer;transition:all .2s}
+.filters button[aria-pressed=true]{background:var(--g);color:#02140c;border-color:var(--g)}
+.filters button:hover{color:var(--ink);border-color:var(--c)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:36px}
+.card{position:relative;display:flex;flex-direction:column;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(46,242,160,.10),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:rgba(46,242,160,.45);box-shadow:0 24px 60px -30px rgba(46,242,160,.45)}
+.card:hover::before{opacity:1}
+.card.feat{grid-column:1/-1;background:linear-gradient(120deg,#0d1730,#0b1424 60%,#08182a)}
+.card .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.card .ic{background:var(--gs);color:var(--g)}
+.cat{font-size:13px;color:var(--mute)}
+.badge{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:12.5px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.badge.live{color:var(--g);border-color:rgba(46,242,160,.4)}
+.card p{color:var(--dim);font-size:15px;margin:10px 0 14px}
+.card ul.k{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:7px;font-size:15px}
+.card ul.k li{display:flex;gap:10px}
+.card ul.k svg{color:var(--g);width:17px;height:17px;margin-top:4px}
+.card .tags{margin-top:auto}
+.plinks{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.plinks a{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--c);text-decoration:none;min-height:32px}
+.plinks a:hover{text-decoration:underline}
+.plinks svg{width:17px;height:17px}
+.feat .fsolo{max-width:820px}.feat .fsolo p{font-size:16.5px;margin:12px 0 20px}
+.feat .fbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.feat .fbody{grid-template-columns:minmax(0,1fr)}}
+
+/* learning */
+.learning{background:var(--bg2)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:40px}
+.lc{padding:22px;border-radius:14px;border:1px solid var(--line);background:var(--panel);transition:border-color .25s,transform .25s}
+.lc .ic{transition:transform .3s,box-shadow .3s}
+.lc .ic{margin-bottom:14px}
+.lc p{color:var(--dim);font-size:15px;margin:8px 0 0}
+
+/* contact */
+.contact .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;--pd:clamp(28px,5vw,56px);padding:var(--pd);border:1px solid var(--line);border-radius:20px;background:radial-gradient(600px 300px at 100% 0%,rgba(46,242,160,.12),transparent 60%),var(--panel)}
+.clist{display:grid;gap:12px}
+.clist a,.clist button{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:#0a1224;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s;min-height:56px;width:100%}
+.clist a:hover,.clist button:hover{border-color:var(--g);transform:translateX(4px)}
+.clist svg{color:var(--g)}
+.clist small{display:block;color:var(--mute);font-size:13px}
+.clist .go{margin-left:auto;color:var(--mute)}
+@media(max-width:820px){.contact .box{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+/* shared terminal flavour: carries the hero into every section */
+.band:not(.hero)::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(56,214,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(56,214,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+.band:not(.hero)::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),var(--g),transparent);opacity:.35}
+.band>.wrap{position:relative}
+.kick{display:inline-flex;align-items:center;gap:6px;min-height:34px;margin-bottom:16px;padding:7px 12px;border:1px solid rgba(46,242,160,.25);border-radius:8px;background:rgba(46,242,160,.05);font:14px/1 "JetBrains Mono",monospace;color:var(--g)}
+.kick .kt{white-space:pre}
+.kick .caret{height:1em;vertical-align:-2px}
+.wbar{display:flex;align-items:center;gap:7px;margin:-24px -24px 18px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(5,7,11,.35);font:12.5px/1.2 "JetBrains Mono",monospace;color:var(--mute)}
+.wbar i{width:9px;height:9px;border-radius:50%;background:#1f2a44;flex:none;transition:background .25s}
+.wbar span{margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .25s}
+.sk:hover .wbar i:nth-child(1){background:#ff5f57}.sk:hover .wbar i:nth-child(2){background:#febc2e}.sk:hover .wbar i:nth-child(3){background:#28c840}
+.sk:hover .wbar span{color:var(--g)}
+.tags li{transition:border-color .2s,color .2s,box-shadow .2s}
+.tags li:hover{border-color:var(--g);color:var(--g);box-shadow:0 0 14px -4px var(--g)}
+.tags li.l{position:relative;padding-left:21px}
+.tags li.l::before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--cs);animation:pulse 2.4s infinite}
+.tri .trio{padding:16px}
+.trio div{transition:border-color .25s,transform .25s}
+.trio div:hover{border-color:rgba(46,242,160,.45);transform:translateX(4px)}
+.trio div:hover svg{color:var(--g)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute);flex:none}
+.badge.live::before{background:var(--g);box-shadow:0 0 0 3px var(--gs);animation:pulse 2.4s infinite}
+.cat{font-family:"JetBrains Mono",monospace}
+.cat::before{content:"> ";color:var(--g)}
+.card .ic{transition:transform .3s,box-shadow .3s}
+.card:hover .ic{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 22px -4px var(--g)}
+.lc:hover{border-color:rgba(46,242,160,.45);transform:translateY(-3px)}
+.lc:hover .ic{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 22px -4px var(--c)}
+.prog{height:5px;margin-top:18px;border-radius:5px;background:#0a1224;border:1px solid var(--line);overflow:hidden}
+.prog span{display:block;height:100%;width:35%;border-radius:5px;background:linear-gradient(90deg,transparent,var(--g),var(--c));animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+.pl{display:block;margin-top:9px;font-size:12.5px;color:var(--mute)}
+.pl b{color:var(--g);font-weight:400}
+.contact .box>.bar{grid-column:1/-1;margin:calc(var(--pd)*-1) calc(var(--pd)*-1) 0}
+.cout{margin:18px 0 0;font-size:14px;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.prog span{animation:none;width:100%;opacity:.5}.tags li.l::before,.badge.live::before{animation:none}}
+
+/* glowing borders: a slow emerald/cyan light travels round each panel, brightening on hover */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.term,.sk,.card,.lc,.job{position:relative}
+.term::after,.sk::after,.card::after,.lc::after,.job::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;background:conic-gradient(from var(--ang),transparent 0 52%,rgba(56,214,255,.9) 68%,var(--g) 78%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.32;animation:spinb 7s linear infinite;transition:opacity .35s}
+.term::after{opacity:.6}
+.sk:hover::after,.card:hover::after,.lc:hover::after,.term:hover::after,.job:hover::after{opacity:1;animation-duration:2.6s}
+.sk:nth-child(3n+2)::after,.card:nth-child(3n+2)::after,.lc:nth-child(3n+2)::after{animation-delay:-2.3s}
+.sk:nth-child(3n)::after,.card:nth-child(3n)::after,.lc:nth-child(3n)::after{animation-delay:-4.6s}
+@keyframes spinb{to{--ang:360deg}}
+.sk:hover,.lc:hover{box-shadow:0 0 0 1px rgba(46,242,160,.18),0 20px 50px -24px var(--g)}
+.term:hover{box-shadow:0 30px 80px -30px rgba(46,242,160,.45),0 0 40px -12px rgba(56,214,255,.35)}
+.trio div:hover{box-shadow:0 0 22px -8px var(--g)}
+.clist a:hover,.clist button:hover{box-shadow:0 0 24px -8px var(--g),inset 0 0 0 1px rgba(46,242,160,.25)}
+.filters button[aria-pressed=true]{box-shadow:0 0 20px -4px var(--g)}
+.kick{box-shadow:0 0 18px -8px var(--g)}
+@media(prefers-reduced-motion:reduce){.term::after,.sk::after,.card::after,.lc::after{animation:none}}
+
+/* experience timeline */
+.alt{background:var(--bg2)}
+.tl{list-style:none;margin:40px 0 0;padding:0 0 0 30px;position:relative;display:grid;gap:18px}
+.tl::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--g),var(--c),rgba(56,214,255,.1))}
+.tl>li{position:relative}
+.tl>li::before{content:"";position:absolute;left:-26px;top:28px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c);z-index:1}
+.tl>li.now::before{background:var(--g);border-color:var(--g);box-shadow:0 0 0 4px var(--gs);animation:pulse 2.4s infinite}
+.job{padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.job:hover{border-color:rgba(46,242,160,.45);transform:translateX(4px);box-shadow:0 20px 50px -24px var(--g)}
+.job .meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px;font:13px "JetBrains Mono",monospace;color:var(--mute)}
+.job .meta b{color:var(--g);font-weight:400}
+.job h3 span{color:var(--dim);font-weight:500}
+.job p{color:var(--dim);font-size:15px;margin:8px 0 0;max-width:75ch}
+@media(prefers-reduced-motion:reduce){.tl>li.now::before{animation:none}}
+
+[hidden]{display:none!important}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.dot,.caret{animation:none}*{transition-duration:0s!important}}
+</style>
 </head>
 <body>
-<header class="nav">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="top" aria-label="Primary">
   <div class="wrap">
-    <a class="brand" href="index.html">Eva Kamau</a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#projects">Projects</a></li>
-        <li><a href="index.html#certifications">Certifications</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <a class="brand" href="#top"><i data-lucide="shield-check" style="color:var(--g)"></i><span>evagibson<b>:~$</b></span></a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects" class="k">Projects</a><a href="#learning">Learning</a><a href="#contact" class="k">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<header class="band hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="who"><span class="dot" aria-hidden="true"></span><span>Eva Kamau · Penetration Testing &amp; DevSecOps</span></div>
+      <h1>I build, test, monitor and <span>secure</span> technical systems.</h1>
+      <p class="lede">I'm a penetration tester at Bitwise Solutions with an MSc in Information Security. I find and prove vulnerabilities in web applications, APIs, mobile apps and networks, using the eye for how things break that I sharpened in QA on a live travel platform.</p>
+      <div class="cta">
+        <a class="btn pri" href="#projects"><i data-lucide="folder-git-2"></i>View projects</a>
+        <a class="btn" href="#contact"><i data-lucide="send"></i>Get in touch</a>
+        <a class="btn" href="https://github.com/evagibson" rel="noopener"><i data-lucide="github"></i>GitHub</a>
+      </div>
+    </div>
+    <div class="term" role="img" aria-label="Terminal introduction: penetration tester at Bitwise Solutions, previously QA Assistant at Tourlast, focused on web, API, mobile and infrastructure security.">
+      <div class="bar"><i></i><i></i><i></i><span>~/intro.sh</span></div>
+      <pre id="tty" aria-hidden="true"></pre>
+    </div>
+    <div class="pipe rv" aria-label="Where I work in the delivery pipeline">
+      <span class="st"><i data-lucide="pencil-ruler"></i>Plan</span><i data-lucide="chevron-right" class="ar"></i>
+      <span class="st"><i data-lucide="code-2"></i>Code</span><i data-lucide="chevron-right" class="ar"></i>
+      <span class="st me"><i data-lucide="flask-conical"></i>Test</span><i data-lucide="chevron-right" class="ar"></i>
+      <span class="st me"><i data-lucide="scan-search"></i>Secure</span><i data-lucide="chevron-right" class="ar"></i>
+      <span class="st me"><i data-lucide="cloud-upload"></i>Deploy</span><i data-lucide="chevron-right" class="ar"></i>
+      <span class="st me"><i data-lucide="activity"></i>Monitor</span>
+      <small>Highlighted: where I work today</small>
+    </div>
   </div>
 </header>
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-text">
-      <p class="eyebrow">Nairobi, Kenya</p>
-      <h1>Eva Kamau</h1>
-      <div class="lanes" aria-label="Focus areas">
-        <span class="lane sec">Cybersecurity</span>
-        <span class="lane qa">QA &amp; Security Testing</span>
-        <span class="lane ops">DevSecOps</span>
-      </div>
-      <div class="about">
-        <p>I'm a cybersecurity and QA professional in Nairobi. I monitor systems and respond to security incidents, test software and APIs for bugs and security gaps, and work with developers to get vulnerabilities fixed before they reach users.</p>
-        <p>I work hands-on with SIEM tools such as Wazuh and Splunk, firewalls and network segmentation, OWASP Top 10 and API security testing, and automated UI and API tests in Playwright. I run services on Linux and Docker with CI/CD, and script in Python and JavaScript. Each project below shows a problem I solved, step by step, and what I found.</p>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn" href="Eva-Kamau-CV.pdf">Download my CV</a>
-      </div>
-      </div>
-      <figure class="avatar">
-        <svg viewBox="0 0 320 320" role="img" aria-label="Avatar: a hooded black cat with white mittens and glowing green eyes, lit by a laptop screen">
-          <defs>
-            <radialGradient id="m-bg" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#14304a"/><stop offset=".6" stop-color="#0a1726"/><stop offset="1" stop-color="#050a12"/></radialGradient>
-            <linearGradient id="m-hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a52"/><stop offset=".55" stop-color="#18222f"/><stop offset="1" stop-color="#0c1219"/></linearGradient>
-            <radialGradient id="m-face" cx="50%" cy="70%" r="65%"><stop offset="0" stop-color="#1a2028"/><stop offset="1" stop-color="#050709"/></radialGradient>
-            <radialGradient id="m-glow" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#3fe0c5" stop-opacity=".55"/><stop offset="1" stop-color="#3fe0c5" stop-opacity="0"/></radialGradient>
-            <radialGradient id="m-eye" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#eaffb0"/><stop offset=".45" stop-color="#8ef05a"/><stop offset="1" stop-color="#2f9e3e"/></radialGradient>
-            <linearGradient id="m-mitt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9fff6"/><stop offset="1" stop-color="#9fb6bf"/></linearGradient>
-            <linearGradient id="m-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3644"/><stop offset="1" stop-color="#121820"/></linearGradient>
-            <filter id="m-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-            <filter id="m-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
-            <linearGradient id="m-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3440"/><stop offset=".6" stop-color="#1a1e25"/><stop offset="1" stop-color="#101318"/></linearGradient>
-            <linearGradient id="m-ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e79aa6"/><stop offset="1" stop-color="#6b3644"/></linearGradient>
-            <linearGradient id="m-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4c9"/><stop offset=".35" stop-color="#f3f7f6"/><stop offset="1" stop-color="#dfe9e7"/></linearGradient>
-            <linearGradient id="m-hoodie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22405f"/><stop offset="1" stop-color="#0d1824"/></linearGradient>
-            <radialGradient id="m-iris" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#f2ffb0"/><stop offset=".35" stop-color="#b6f25a"/><stop offset=".8" stop-color="#4fb82f"/><stop offset="1" stop-color="#1f5e1c"/></radialGradient>
-            <clipPath id="m-eyeL"><path d="M108 156 C114 140 136 134 150 148 C146 164 120 168 108 156 Z"/></clipPath>
-            <clipPath id="m-eyeR"><path d="M 212 156 C 206 140 184 134 170 148 C 174 164 200 168 212 156 Z"/></clipPath>
-            <clipPath id="m-clip"><circle cx="160" cy="160" r="138"/></clipPath>
-          </defs>
-          <circle cx="160" cy="160" r="156" fill="#050a12"/>
-          <g fill="none" stroke="#3fe0c5" stroke-opacity=".55" stroke-width="1.4"><line x1="312.0" y1="160.0" x2="300.0" y2="160.0"/>
-<line x1="311.2" y1="175.9" x2="305.2" y2="175.3"/>
-<line x1="308.7" y1="191.6" x2="302.8" y2="190.4"/>
-<line x1="304.6" y1="207.0" x2="298.9" y2="205.1"/>
-<line x1="298.9" y1="221.8" x2="293.4" y2="219.4"/>
-<line x1="291.6" y1="236.0" x2="281.2" y2="230.0"/>
-<line x1="283.0" y1="249.3" x2="278.1" y2="245.8"/>
-<line x1="273.0" y1="261.7" x2="268.5" y2="257.7"/>
-<line x1="261.7" y1="273.0" x2="257.7" y2="268.5"/>
-<line x1="249.3" y1="283.0" x2="245.8" y2="278.1"/>
-<line x1="236.0" y1="291.6" x2="230.0" y2="281.2"/>
-<line x1="221.8" y1="298.9" x2="219.4" y2="293.4"/>
-<line x1="207.0" y1="304.6" x2="205.1" y2="298.9"/>
-<line x1="191.6" y1="308.7" x2="190.4" y2="302.8"/>
-<line x1="175.9" y1="311.2" x2="175.3" y2="305.2"/>
-<line x1="160.0" y1="312.0" x2="160.0" y2="300.0"/>
-<line x1="144.1" y1="311.2" x2="144.7" y2="305.2"/>
-<line x1="128.4" y1="308.7" x2="129.6" y2="302.8"/>
-<line x1="113.0" y1="304.6" x2="114.9" y2="298.9"/>
-<line x1="98.2" y1="298.9" x2="100.6" y2="293.4"/>
-<line x1="84.0" y1="291.6" x2="90.0" y2="281.2"/>
-<line x1="70.7" y1="283.0" x2="74.2" y2="278.1"/>
-<line x1="58.3" y1="273.0" x2="62.3" y2="268.5"/>
-<line x1="47.0" y1="261.7" x2="51.5" y2="257.7"/>
-<line x1="37.0" y1="249.3" x2="41.9" y2="245.8"/>
-<line x1="28.4" y1="236.0" x2="38.8" y2="230.0"/>
-<line x1="21.1" y1="221.8" x2="26.6" y2="219.4"/>
-<line x1="15.4" y1="207.0" x2="21.1" y2="205.1"/>
-<line x1="11.3" y1="191.6" x2="17.2" y2="190.4"/>
-<line x1="8.8" y1="175.9" x2="14.8" y2="175.3"/>
-<line x1="8.0" y1="160.0" x2="20.0" y2="160.0"/>
-<line x1="8.8" y1="144.1" x2="14.8" y2="144.7"/>
-<line x1="11.3" y1="128.4" x2="17.2" y2="129.6"/>
-<line x1="15.4" y1="113.0" x2="21.1" y2="114.9"/>
-<line x1="21.1" y1="98.2" x2="26.6" y2="100.6"/>
-<line x1="28.4" y1="84.0" x2="38.8" y2="90.0"/>
-<line x1="37.0" y1="70.7" x2="41.9" y2="74.2"/>
-<line x1="47.0" y1="58.3" x2="51.5" y2="62.3"/>
-<line x1="58.3" y1="47.0" x2="62.3" y2="51.5"/>
-<line x1="70.7" y1="37.0" x2="74.2" y2="41.9"/>
-<line x1="84.0" y1="28.4" x2="90.0" y2="38.8"/>
-<line x1="98.2" y1="21.1" x2="100.6" y2="26.6"/>
-<line x1="113.0" y1="15.4" x2="114.9" y2="21.1"/>
-<line x1="128.4" y1="11.3" x2="129.6" y2="17.2"/>
-<line x1="144.1" y1="8.8" x2="144.7" y2="14.8"/>
-<line x1="160.0" y1="8.0" x2="160.0" y2="20.0"/>
-<line x1="175.9" y1="8.8" x2="175.3" y2="14.8"/>
-<line x1="191.6" y1="11.3" x2="190.4" y2="17.2"/>
-<line x1="207.0" y1="15.4" x2="205.1" y2="21.1"/>
-<line x1="221.8" y1="21.1" x2="219.4" y2="26.6"/>
-<line x1="236.0" y1="28.4" x2="230.0" y2="38.8"/>
-<line x1="249.3" y1="37.0" x2="245.8" y2="41.9"/>
-<line x1="261.7" y1="47.0" x2="257.7" y2="51.5"/>
-<line x1="273.0" y1="58.3" x2="268.5" y2="62.3"/>
-<line x1="283.0" y1="70.7" x2="278.1" y2="74.2"/>
-<line x1="291.6" y1="84.0" x2="281.2" y2="90.0"/>
-<line x1="298.9" y1="98.2" x2="293.4" y2="100.6"/>
-<line x1="304.6" y1="113.0" x2="298.9" y2="114.9"/>
-<line x1="308.7" y1="128.4" x2="302.8" y2="129.6"/>
-<line x1="311.2" y1="144.1" x2="305.2" y2="144.7"/></g>
-          <path d="M160 6 A154 154 0 0 1 300 96" fill="none" stroke="#8ef05a" stroke-width="3" stroke-linecap="round"/>
-          <path d="M20 224 A154 154 0 0 0 96 300" fill="none" stroke="#3fe0c5" stroke-width="3" stroke-linecap="round"/>
-          <g clip-path="url(#m-clip)">
-            <rect width="320" height="320" fill="url(#m-bg)"/>
-            <g fill="#8ef05a" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13"><text x="28" y="1" opacity="0.07">1</text>
-<text x="28" y="21" opacity="0.08">0</text>
-<text x="28" y="41" opacity="0.09">0</text>
-<text x="28" y="61" opacity="0.10">0</text>
-<text x="28" y="81" opacity="0.10">1</text>
-<text x="28" y="101" opacity="0.11">0</text>
-<text x="28" y="121" opacity="0.12">0</text>
-<text x="28" y="141" opacity="0.13">0</text>
-<text x="28" y="161" opacity="0.13">0</text>
-<text x="28" y="181" opacity="0.14">1</text>
-<text x="28" y="201" opacity="0.15">1</text>
-<text x="28" y="221" opacity="0.16">0</text>
-<text x="28" y="241" opacity="0.16">0</text>
-<text x="28" y="261" opacity="0.17">0</text>
-<text x="50" y="30" opacity="0.13">0</text>
-<text x="50" y="50" opacity="0.14">0</text>
-<text x="50" y="70" opacity="0.16">0</text>
-<text x="50" y="90" opacity="0.17">0</text>
-<text x="50" y="110" opacity="0.18">1</text>
-<text x="50" y="130" opacity="0.20">0</text>
-<text x="50" y="150" opacity="0.21">0</text>
-<text x="50" y="170" opacity="0.22">0</text>
-<text x="50" y="190" opacity="0.24">0</text>
-<text x="50" y="210" opacity="0.25">1</text>
-<text x="50" y="230" opacity="0.27">1</text>
-<text x="50" y="250" opacity="0.28">0</text>
-<text x="50" y="270" opacity="0.29">0</text>
-<text x="50" y="290" opacity="0.31">1</text>
-<text x="72" y="31" opacity="0.07">0</text>
-<text x="72" y="51" opacity="0.08">0</text>
-<text x="72" y="71" opacity="0.09">1</text>
-<text x="72" y="91" opacity="0.10">0</text>
-<text x="72" y="111" opacity="0.10">0</text>
-<text x="72" y="131" opacity="0.11">0</text>
-<text x="72" y="151" opacity="0.12">0</text>
-<text x="72" y="171" opacity="0.13">1</text>
-<text x="72" y="191" opacity="0.13">1</text>
-<text x="72" y="211" opacity="0.14">1</text>
-<text x="72" y="231" opacity="0.15">1</text>
-<text x="72" y="251" opacity="0.16">1</text>
-<text x="72" y="271" opacity="0.16">1</text>
-<text x="72" y="291" opacity="0.17">1</text>
-<text x="94" y="11" opacity="0.08">0</text>
-<text x="94" y="31" opacity="0.09">1</text>
-<text x="94" y="51" opacity="0.10">1</text>
-<text x="94" y="71" opacity="0.10">1</text>
-<text x="94" y="91" opacity="0.11">1</text>
-<text x="94" y="111" opacity="0.12">1</text>
-<text x="94" y="131" opacity="0.13">0</text>
-<text x="94" y="151" opacity="0.13">0</text>
-<text x="94" y="171" opacity="0.14">1</text>
-<text x="94" y="191" opacity="0.15">0</text>
-<text x="94" y="211" opacity="0.16">1</text>
-<text x="94" y="231" opacity="0.16">0</text>
-<text x="94" y="251" opacity="0.17">1</text>
-<text x="116" y="13" opacity="0.05">0</text>
-<text x="116" y="33" opacity="0.05">1</text>
-<text x="116" y="53" opacity="0.06">1</text>
-<text x="116" y="73" opacity="0.06">1</text>
-<text x="116" y="93" opacity="0.07">1</text>
-<text x="116" y="113" opacity="0.07">1</text>
-<text x="116" y="133" opacity="0.08">0</text>
-<text x="116" y="153" opacity="0.08">0</text>
-<text x="116" y="173" opacity="0.09">1</text>
-<text x="116" y="193" opacity="0.09">1</text>
-<text x="116" y="213" opacity="0.10">0</text>
-<text x="116" y="233" opacity="0.10">0</text>
-<text x="116" y="253" opacity="0.11">1</text>
-<text x="116" y="273" opacity="0.11">1</text>
-<text x="138" y="16" opacity="0.14">0</text>
-<text x="138" y="36" opacity="0.16">1</text>
-<text x="138" y="56" opacity="0.17">1</text>
-<text x="138" y="76" opacity="0.18">0</text>
-<text x="138" y="96" opacity="0.20">0</text>
-<text x="138" y="116" opacity="0.21">1</text>
-<text x="138" y="136" opacity="0.22">0</text>
-<text x="138" y="156" opacity="0.24">0</text>
-<text x="138" y="176" opacity="0.25">1</text>
-<text x="138" y="196" opacity="0.27">0</text>
-<text x="138" y="216" opacity="0.28">0</text>
-<text x="138" y="236" opacity="0.29">1</text>
-<text x="138" y="256" opacity="0.31">1</text>
-<text x="160" y="23" opacity="0.05">0</text>
-<text x="160" y="43" opacity="0.05">1</text>
-<text x="160" y="63" opacity="0.06">1</text>
-<text x="160" y="83" opacity="0.06">1</text>
-<text x="160" y="103" opacity="0.07">0</text>
-<text x="160" y="123" opacity="0.07">1</text>
-<text x="160" y="143" opacity="0.08">1</text>
-<text x="160" y="163" opacity="0.08">1</text>
-<text x="160" y="183" opacity="0.09">1</text>
-<text x="160" y="203" opacity="0.09">1</text>
-<text x="160" y="223" opacity="0.10">0</text>
-<text x="160" y="243" opacity="0.10">0</text>
-<text x="160" y="263" opacity="0.11">0</text>
-<text x="160" y="283" opacity="0.11">0</text>
-<text x="182" y="19" opacity="0.09">1</text>
-<text x="182" y="39" opacity="0.10">0</text>
-<text x="182" y="59" opacity="0.10">1</text>
-<text x="182" y="79" opacity="0.11">1</text>
-<text x="182" y="99" opacity="0.12">0</text>
-<text x="182" y="119" opacity="0.13">0</text>
-<text x="182" y="139" opacity="0.13">1</text>
-<text x="182" y="159" opacity="0.14">1</text>
-<text x="182" y="179" opacity="0.15">1</text>
-<text x="182" y="199" opacity="0.16">0</text>
-<text x="182" y="219" opacity="0.16">0</text>
-<text x="182" y="239" opacity="0.17">1</text>
-<text x="204" y="59" opacity="0.13">1</text>
-<text x="204" y="79" opacity="0.14">1</text>
-<text x="204" y="99" opacity="0.16">1</text>
-<text x="204" y="119" opacity="0.17">0</text>
-<text x="204" y="139" opacity="0.18">1</text>
-<text x="204" y="159" opacity="0.20">1</text>
-<text x="204" y="179" opacity="0.21">0</text>
-<text x="204" y="199" opacity="0.22">0</text>
-<text x="204" y="219" opacity="0.24">0</text>
-<text x="204" y="239" opacity="0.25">0</text>
-<text x="204" y="259" opacity="0.27">1</text>
-<text x="204" y="279" opacity="0.28">0</text>
-<text x="204" y="299" opacity="0.29">0</text>
-<text x="204" y="319" opacity="0.31">1</text>
-<text x="226" y="36" opacity="0.05">0</text>
-<text x="226" y="56" opacity="0.05">0</text>
-<text x="226" y="76" opacity="0.06">0</text>
-<text x="226" y="96" opacity="0.06">0</text>
-<text x="226" y="116" opacity="0.07">1</text>
-<text x="226" y="136" opacity="0.07">0</text>
-<text x="226" y="156" opacity="0.08">0</text>
-<text x="226" y="176" opacity="0.08">0</text>
-<text x="226" y="196" opacity="0.09">1</text>
-<text x="226" y="216" opacity="0.09">0</text>
-<text x="226" y="236" opacity="0.10">1</text>
-<text x="226" y="256" opacity="0.10">1</text>
-<text x="226" y="276" opacity="0.11">1</text>
-<text x="226" y="296" opacity="0.11">1</text>
-<text x="248" y="15" opacity="0.06">1</text>
-<text x="248" y="35" opacity="0.06">1</text>
-<text x="248" y="55" opacity="0.07">1</text>
-<text x="248" y="75" opacity="0.07">0</text>
-<text x="248" y="95" opacity="0.08">0</text>
-<text x="248" y="115" opacity="0.08">0</text>
-<text x="248" y="135" opacity="0.09">1</text>
-<text x="248" y="155" opacity="0.09">1</text>
-<text x="248" y="175" opacity="0.10">1</text>
-<text x="248" y="195" opacity="0.10">0</text>
-<text x="248" y="215" opacity="0.11">0</text>
-<text x="248" y="235" opacity="0.11">0</text>
-<text x="270" y="27" opacity="0.10">0</text>
-<text x="270" y="47" opacity="0.11">0</text>
-<text x="270" y="67" opacity="0.12">1</text>
-<text x="270" y="87" opacity="0.13">0</text>
-<text x="270" y="107" opacity="0.14">1</text>
-<text x="270" y="127" opacity="0.15">1</text>
-<text x="270" y="147" opacity="0.16">0</text>
-<text x="270" y="167" opacity="0.17">1</text>
-<text x="270" y="187" opacity="0.19">0</text>
-<text x="270" y="207" opacity="0.20">1</text>
-<text x="270" y="227" opacity="0.21">0</text>
-<text x="270" y="247" opacity="0.22">0</text>
-<text x="270" y="267" opacity="0.23">0</text>
-<text x="270" y="287" opacity="0.24">1</text>
-<text x="292" y="54" opacity="0.07">0</text>
-<text x="292" y="74" opacity="0.08">1</text>
-<text x="292" y="94" opacity="0.09">1</text>
-<text x="292" y="114" opacity="0.10">0</text>
-<text x="292" y="134" opacity="0.10">0</text>
-<text x="292" y="154" opacity="0.11">1</text>
-<text x="292" y="174" opacity="0.12">1</text>
-<text x="292" y="194" opacity="0.13">1</text>
-<text x="292" y="214" opacity="0.13">0</text>
-<text x="292" y="234" opacity="0.14">1</text>
-<text x="292" y="254" opacity="0.15">1</text>
-<text x="292" y="274" opacity="0.16">1</text>
-<text x="292" y="294" opacity="0.16">1</text>
-<text x="292" y="314" opacity="0.17">0</text></g>
-            <ellipse cx="160" cy="300" rx="150" ry="40" fill="url(#m-glow)"/>
-<path d="M84 262 C92 230 124 214 160 214 C196 214 228 230 236 262 C212 250 188 246 160 246 C132 246 108 250 84 262 Z" fill="#0b1520"/>
-<path d="M34 330 C40 270 86 240 160 240 C234 240 280 270 286 330 Z" fill="url(#m-hoodie)"/>
-<path d="M34 330 C40 270 86 240 160 240" fill="none" stroke="#3fe0c5" stroke-opacity=".6" stroke-width="2"/>
-<path d="M132 238 L160 282 L188 238 Z" fill="url(#m-white)"/>
-<path d="M140 246 C138 262 136 276 134 292" fill="none" stroke="#3fe0c5" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M 180 246 C 182 262 184 276 186 292" fill="none" stroke="#3fe0c5" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M131 290 L137 290 L136 300 L132 300 Z" fill="#8ef05a"/>
-<path d="M 189 290 L 183 290 L 184 300 L 188 300 Z" fill="#8ef05a"/>
-<path d="M96 126 C88 98 84 70 90 44 C112 54 132 70 146 88 Z" fill="url(#m-fur)"/>
-<path d="M 224 126 C 232 98 236 70 230 44 C 208 54 188 70 174 88 Z" fill="url(#m-fur)"/>
-<path d="M102 116 C97 96 95 78 98 62 C112 70 124 80 134 92 Z" fill="url(#m-ear)" opacity=".9"/>
-<path d="M 218 116 C 223 96 225 78 222 62 C 208 70 196 80 186 92 Z" fill="url(#m-ear)" opacity=".9"/>
-<path d="M104 108 Q110 96 108 84 M110 112 Q118 100 118 90 M100 100 Q104 92 102 80" fill="none" stroke="#e8eef0" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round"/>
-<path d="M 216 108 Q 210 96 212 84 M 210 112 Q 202 100 202 90 M 220 100 Q 216 92 218 80" fill="none" stroke="#e8eef0" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round"/>
-<path d="M90 44 C84 70 88 98 96 126" fill="none" stroke="#3fe0c5" stroke-opacity=".75" stroke-width="2"/>
-<path d="M160 80 C192 80 216 94 226 118 C238 144 238 172 224 194 C208 218 186 228 160 228 C134 228 112 218 96 194 C82 172 82 144 94 118 C104 94 128 80 160 80 Z" fill="url(#m-fur)"/>
-<path d="M94 118 C82 144 82 172 96 194 C112 218 134 228 160 228" fill="none" stroke="#3fe0c5" stroke-opacity=".7" stroke-width="2.2"/>
-<path d="M226 118 C238 144 238 172 224 194" fill="none" stroke="#8ef05a" stroke-opacity=".35" stroke-width="2"/>
-<path d="M98 186 L82 194 L98 198 L86 210 L104 206 L98 218 L116 210 Z" fill="#1a1e25"/>
-<path d="M 222 186 L 238 194 L 222 198 L 234 210 L 216 206 L 222 218 L 204 210 Z" fill="#1a1e25"/>
-<path d="M160 146 C152 156 144 168 138 182 C130 202 140 222 160 226 C180 222 190 202 182 182 C176 168 168 156 160 146 Z" fill="url(#m-white)"/>
-<path d="M160 186 C150 182 136 186 134 198 C134 210 150 214 160 206 Z" fill="#f6faf9"/>
-<path d="M 160 186 C 170 182 184 186 186 198 C 186 210 170 214 160 206 Z" fill="#f6faf9"/>
-<path d="M144 196 L144.1 196 M140 202 L140.1 202 M148 203 L148.1 203" stroke="#9aa7ac" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M 176 196 L 175.9 196 M 180 202 L 179.9 202 M 172 203 L 171.9 203" stroke="#9aa7ac" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M146 214 C150 222 170 222 174 214 C170 220 150 220 146 214 Z" fill="#cfdad8"/>
-<path d="M114 138 Q128 130 144 136" fill="none" stroke="#4a5363" stroke-width="2" stroke-linecap="round"/>
-<path d="M 206 138 Q 192 130 176 136" fill="none" stroke="#4a5363" stroke-width="2" stroke-linecap="round"/>
-<ellipse cx="129" cy="152" rx="24" ry="14" fill="#8ef05a" opacity=".4" filter="url(#m-blur)"/>
-<path d="M108 156 C114 140 136 134 150 148 C146 164 120 168 108 156 Z" fill="url(#m-iris)"/>
-<g clip-path="url(#m-eyeL)"><ellipse cx="129" cy="140" rx="26" ry="8" fill="#0a0d10" opacity=".35"/></g>
-<ellipse cx="129" cy="152" rx="3.6" ry="11" fill="#050607"/>
-<path d="M108 156 C114 140 136 134 150 148 C146 164 120 168 108 156 Z" fill="none" stroke="#050607" stroke-width="2.4" stroke-linejoin="round"/>
-<circle cx="135" cy="146" r="3" fill="#fff"/><circle cx="124" cy="157" r="1.4" fill="#fff" opacity=".8"/>
-<ellipse cx="191" cy="152" rx="24" ry="14" fill="#8ef05a" opacity=".4" filter="url(#m-blur)"/>
-<path d="M 212 156 C 206 140 184 134 170 148 C 174 164 200 168 212 156 Z" fill="url(#m-iris)"/>
-<g clip-path="url(#m-eyeR)"><ellipse cx="191" cy="140" rx="26" ry="8" fill="#0a0d10" opacity=".35"/></g>
-<ellipse cx="191" cy="152" rx="3.6" ry="11" fill="#050607"/>
-<path d="M 212 156 C 206 140 184 134 170 148 C 174 164 200 168 212 156 Z" fill="none" stroke="#050607" stroke-width="2.4" stroke-linejoin="round"/>
-<circle cx="197" cy="146" r="3" fill="#fff"/><circle cx="186" cy="157" r="1.4" fill="#fff" opacity=".8"/>
-<path d="M151 180 Q160 176 169 180 Q165 188 160 190 Q155 188 151 180 Z" fill="#e08b98"/>
-<path d="M156 180 Q160 179 163 181" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>
-<path d="M160 190 L160 197 M160 197 Q154 204 147 200 M160 197 Q166 204 173 200" fill="none" stroke="#3a3f45" stroke-width="1.8" stroke-linecap="round"/>
-<g fill="none" stroke="#f2fbf9" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"><path d="M136 196 Q106 186 72 186" />
-<path d="M 184 196 Q 214 186 248 186" /><path d="M136 201 Q106 198 74 204" />
-<path d="M 184 201 Q 214 198 246 204" /><path d="M138 206 Q110 210 82 222" />
-<path d="M 182 206 Q 210 210 238 222" /></g>
-<path d="M84 270 L236 270 L248 330 L72 330 Z" fill="url(#m-lid)"/>
-<path d="M84 270 L236 270" stroke="#3fe0c5" stroke-width="2.5"/>
-<path d="M160 286 L176 293 L176 305 C176 315 169 321 160 325 C151 321 144 315 144 305 L144 293 Z" fill="none" stroke="#3fe0c5" stroke-width="2" opacity=".8"/>
-<path d="M153 305 L158 310 L168 299" fill="none" stroke="#8ef05a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M92 274 C88 256 100 246 118 246 C136 246 146 256 144 274 C138 284 98 284 92 274 Z" fill="url(#m-mitt)"/>
-<path d="M 228 274 C 232 256 220 246 202 246 C 184 246 174 256 176 274 C 182 284 222 284 228 274 Z" fill="url(#m-mitt)"/>
-<path d="M106 252 Q104 262 106 270 M118 250 Q117 262 118 272 M130 252 Q132 262 130 270" fill="none" stroke="#7d939c" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M 214 252 Q 216 262 214 270 M 202 250 Q 203 262 202 272 M 190 252 Q 188 262 190 270" fill="none" stroke="#7d939c" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M92 274 C88 256 100 246 118 246" fill="none" stroke="#3fe0c5" stroke-opacity=".6" stroke-width="1.6"/>
-<path d="M 228 274 C 232 256 220 246 202 246" fill="none" stroke="#3fe0c5" stroke-opacity=".6" stroke-width="1.6"/>
-          </g>
-        </svg>
-      </figure>
+
+<section class="band about" id="about" aria-labelledby="h-about">
+  <div class="wrap cols">
+    <div class="rv">
+      <div class="kick" data-t="$ cat about.md" aria-hidden="true"><span class="kt"></span><span class="caret"></span></div>
+      <h2 id="h-about">Quality and security are the same discipline, asked two different ways.</h2>
+      <p>I hold a master's degree in Information Security, built on an undergraduate background in Applied Computer Technology. I now work in penetration testing at Bitwise Solutions, testing the company's own web applications, APIs, mobile apps and network infrastructure.</p>
+      <p>Before Bitwise, I was a QA Assistant at Tourlast, testing the Stays, Flights and Experiences products across web, Android and iOS for end users, providers and admins, and helping set up monitoring with Wazuh, Sentry and Prometheus. That mix of testing, security and observability is pulling me toward DevSecOps.</p>
+      <p>I'm looking for roles in QA engineering, application security, DevSecOps, SOC and infrastructure security.</p>
     </div>
-  </section>
-
-  <section class="block" id="skills">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Skills</p>
-        <h2>Skills at a glance</h2>
-      </div>
-      <div class="skills">
-        <article class="skill sec">
-          <h3>Cybersecurity</h3>
-          <p>Security monitoring, alert investigation and threat intelligence.</p>
-          <ul class="tags">
-            <li>Wazuh</li><li>Splunk</li><li>Microsoft Defender</li><li>Incident response</li><li>Log analysis</li><li>OpenVAS</li><li>Kali Linux</li><li>Metasploitable</li><li>MITRE ATT&amp;CK</li><li>STIX 2.1</li>
-          </ul>
-        </article>
-        <article class="skill qa">
-          <h3>QA &amp; Security Testing</h3>
-          <p>Manual and automated testing across web, mobile and APIs, with a security focus.</p>
-          <ul class="tags">
-            <li>Playwright</li><li>JavaScript</li><li>API testing</li><li>Regression</li><li>Exploratory</li><li>Cross-browser</li><li>OWASP Top 10</li><li>Access control</li>
-          </ul>
-        </article>
-        <article class="skill ops">
-          <h3>DevSecOps &amp; Infrastructure</h3>
-          <p>Secure servers, containers and networks, and the scripts that run them.</p>
-          <ul class="tags">
-            <li>Docker</li><li>Portainer</li><li>Linux (Ubuntu, Debian)</li><li>NGINX</li><li>Caddy</li><li>UFW</li><li>pfSense</li><li>VLANs &amp; DHCP</li><li>VirtualBox</li><li>Virtual machines</li><li>Windows Server</li><li>NetBird VPN</li><li>OIDC (Zitadel)</li><li>Python</li><li>Git</li>
-          </ul>
-        </article>
-      </div>
+    <div class="term tri rv"><div class="bar"><i></i><i></i><i></i><span>~/traits.json</span></div><div class="trio">
+      <div><i data-lucide="bug"></i><p style="margin:0"><b>Tester's instinct</b><span>Exploratory, regression and API testing on a live multi-platform product.</span></p></div>
+      <div><i data-lucide="server-cog"></i><p style="margin:0"><b>Infrastructure hands</b><span>Linux servers, code deployment and VPC networking on AWS, Azure and GCP.</span></p></div>
+      <div><i data-lucide="crosshair"></i><p style="margin:0"><b>Offensive testing</b><span>Authorised pentests of web, API, mobile and network targets, with retests to verify fixes.</span></p></div></div>
     </div>
-  </section>
+  </div>
+</section>
 
+<section class="band" id="experience" aria-labelledby="h-exp">
+  <div class="wrap">
+    <div class="kick rv" data-t="$ git log --career" aria-hidden="true"><span class="kt"></span><span class="caret"></span></div>
+    <h2 id="h-exp" class="rv">Experience</h2>
+    <ol class="tl">
+      <li class="now rv"><article class="job"><div class="meta"><b>HEAD → current</b><span>Bitwise Solutions</span></div><h3>Penetration Tester</h3><p>Penetration testing of the company's web applications, APIs, mobile apps and network infrastructure: proving vulnerabilities, documenting findings, assessing risk and retesting fixes.</p></article></li>
+      <li class="rv"><article class="job"><div class="meta"><span>Tourlast</span></div><h3>QA Assistant</h3><p>Exploratory, regression, API and load testing of the Stays, Flights and Experiences products across web, Android and iOS, plus helping set up security and application monitoring.</p></article></li>
+      <li class="rv"><article class="job"><div class="meta"><span>Innovative Toll Solution</span></div><h3>Intern</h3><p>Gathered requirements and improvement suggestions, turned them into clear requirements, and implemented some of them.</p></article></li>
+    </ol>
+  </div>
+</section>
 
-  <section class="block" id="projects">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Projects</p>
-        <h2>Hands-on projects</h2>
-      </div>
-      <div class="entries">
-        <a class="entry-row ops-l" href="projects/lab-infrastructure.html">
-          <span class="no">Project 01</span>
-          <span class="body"><span class="track">Infrastructure · Virtualisation</span><h3>My home lab: eight VMs behind a pfSense firewall</h3><p>I planned, built and documented my own lab in VirtualBox: a pfSense router and firewall, three VLANs, and Linux, Windows and Docker servers, each set up for its role.</p></span>
-          <span class="go">Read →</span>
-        </a>
-        <a class="entry-row sec-l" href="projects/wazuh-siem.html">
-          <span class="no">Project 02</span>
-          <span class="body"><span class="track">Cybersecurity · SOC</span><h3>Monitoring Windows and macOS endpoints with Wazuh</h3><p>How I deployed Wazuh SIEM in Docker, enrolled real laptops, and proved it works by triggering and investigating an alert.</p></span>
-          <span class="go">Read →</span>
-        </a>
-        <a class="entry-row sec-l" href="projects/honeypot-threat-intel.html">
-          <span class="no">Project 03</span>
-          <span class="body"><span class="track">Threat intelligence · MSc thesis</span><h3>Turning honeypot attacks into STIX threat intelligence</h3><p>My MSc thesis pipeline: real SSH attacks captured by Cowrie, grouped into sessions, mapped to MITRE ATT&amp;CK, and published as a validated STIX 2.1 bundle.</p></span>
-          <span class="go">Read →</span>
-        </a>
-        <a class="entry-row sec-l" href="projects/detection-lab.html">
-          <span class="no">Project 04</span>
-          <span class="body"><span class="track">Cybersecurity · Detection</span><h3>Detecting attacks and finding vulnerabilities with Splunk and OpenVAS</h3><p>In my home lab, I contained a vulnerable machine with firewall rules, sent Windows logs to Splunk to hunt for attacks, and scanned the target with OpenVAS.</p></span>
-          <span class="go">Read →</span>
-        </a>
-        <a class="entry-row qa-l" href="projects/playwright-qa.html">
-          <span class="no">Project 05</span>
-          <span class="body"><span class="track">QA · Security testing</span><h3>Testing a point-of-sale app with Playwright</h3><p>Test cases written from requirements, then automated UI and API checks for login, access control and input validation, running on every push.</p></span>
-          <span class="go">Read →</span>
-        </a>
-      </div>
+<section class="band alt" id="skills" aria-labelledby="h-skills">
+  <div class="wrap">
+    <div class="kick rv" data-t="$ ls ~/skills" aria-hidden="true"><span class="kt"></span><span class="caret"></span></div>
+    <h2 id="h-skills" class="rv">Technical skills</h2>
+    <p class="lede rv">Grouped by discipline. Dashed tags are skills I'm actively building right now.</p>
+    <div class="skills" id="skillGrid"></div>
+  </div>
+</section>
+
+<section class="band projects" id="projects" aria-labelledby="h-proj">
+  <div class="wrap">
+    <div class="phead rv">
+      <div><div class="kick" id="pkick" data-t="$ ./projects --all" aria-hidden="true"><span class="kt"></span><span class="caret"></span></div><h2 id="h-proj">Projects</h2><p class="lede">Hands-on work across threat intelligence, monitoring, testing and infrastructure.</p></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     </div>
-  </section>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
 
 
-  <section class="block" id="certifications">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Certifications</p>
-        <h2>Certifications</h2>
-      </div>
-      <div class="creds">
-        <div>
-          <ul>
-            <li><h3>Ethical Hacker</h3><span>Cisco Networking Academy</span></li>
-            <li><h3>Cyber Threat Management</h3><span>Cisco Networking Academy</span></li>
-            <li><h3>CCNA: Introduction to Networks</h3><span>Cisco Networking Academy</span></li>
-          </ul>
-        </div>
-      </div>
+<section class="band learning" id="learning" aria-labelledby="h-learn">
+  <div class="wrap">
+    <div class="kick rv" data-t="$ tail -f learning.log" aria-hidden="true"><span class="kt"></span><span class="caret"></span></div>
+    <h2 id="h-learn" class="rv">What I'm developing now</h2>
+    <p class="lede rv">Each of these comes straight from my current work, so I learn it and apply it at the same time.</p>
+    <div class="lgrid" id="lgrid"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap box term rv">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>~/contact.sh</span></div>
+    <div>
+      <div class="kick" data-t="$ ./say-hello --now" aria-hidden="true"><span class="kt"></span><span class="caret"></span></div>
+      <h2 id="h-contact">Let's talk security, quality or infrastructure.</h2>
+      <p class="lede">Open to QA Engineer, Application Security, DevSecOps, SOC and Infrastructure Security roles.</p>
+      <p class="cout mono"><span class="p">›</span> channels: <span class="h">open</span> · replies: <span class="h">from a human</span></p>
     </div>
-  </section>
-
-  <section class="block" id="contact">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Contact</p>
-        <h2>Let's talk</h2>
-      </div>
-      <div class="contact">
-        <p>I'm looking for full-time cybersecurity, QA and DevSecOps roles in Nairobi.</p>
-        <ul class="socials">
-          <li><a href="mailto:evakamau494@gmail.com" aria-label="Email Eva Kamau">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5 L12 13 L20.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Email</span></a></li>
-          <li><a href="https://www.linkedin.com/in/eva-kamau" aria-label="Eva Kamau on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            <span>LinkedIn</span></a></li>
-          <li><a href="https://github.com/evagibson" aria-label="Eva Kamau on GitHub">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            <span>GitHub</span></a></li>
-        </ul>
-      </div>
+    <div class="clist">
+      <button type="button" id="mail"><i data-lucide="mail"></i><span>Email<small id="mailtxt">evakamau494@gmail.com</small></span><i data-lucide="copy" class="go"></i></button>
+      <a href="https://github.com/evagibson" rel="noopener"><i data-lucide="github"></i><span>GitHub<small>github.com/evagibson</small></span><i data-lucide="arrow-up-right" class="go"></i></a>
+      <a href="https://www.linkedin.com/in/eva-kamau" id="li" rel="noopener"><i data-lucide="linkedin"></i><span>LinkedIn<small>linkedin.com/in/eva-kamau</small></span><i data-lucide="arrow-up-right" class="go"></i></a>
+      <a href="#" id="cv" hidden><i data-lucide="file-text"></i><span>Résumé<small><em class="ph">Link your CV (PDF)</em></small></span><i data-lucide="arrow-up-right" class="go"></i></a>
     </div>
-  </section>
+  </div>
+</section>
 </main>
-<footer>
-  <div class="wrap">© 2026 Eva Kamau</div>
-</footer>
-<script src="script.js"></script>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Eva Kamau · Built with HTML, CSS and a little JavaScript</span><span class="mono">sha256: integrity &gt; vanity<span class="caret" aria-hidden="true"></span></span></div></footer>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
+<script>
+{
+/* ======= EDIT YOUR CONTENT HERE ======= */
+const EMAIL = "evakamau494@gmail.com";
+
+const SKILLS = [
+ {t:"Cybersecurity",i:"shield",d:"Finding weaknesses before attackers do, and seeing them when they happen.",s:["Penetration testing","Remediation retesting","Risk assessment","Vulnerability documentation","Application security","API security","Vulnerability assessment","SIEM log ingestion","Threat intelligence","Incident response","Security monitoring"],l:["Application security","API security"]},
+ {t:"QA & software testing",i:"flask-conical",d:"Exploratory, regression and API testing across web, Android and iOS.",s:["Manual testing","Exploratory testing","Regression testing","API testing","Load testing","SQL data checks","Defect reporting"]},
+ {t:"DevSecOps & automation",i:"git-merge",d:"Moving security and observability into the delivery pipeline.",s:["Secure SDLC","Monitoring & alerting","Uptime checks","Security automation","JavaScript scripting"],l:["Security automation","JavaScript scripting"]},
+ {t:"Infrastructure & networking",i:"network",d:"Standing up and hardening the systems software runs on.",s:["Linux administration","Virtualization","Network segmentation (VLANs)","Firewall rules","VPC design","Server deployment","Cloud networking"]},
+ {t:"Programming & development",i:"code-2",d:"Enough code to automate, test and reason about what developers ship.",s:["JavaScript","Python","SQL"],l:["JavaScript"]},
+ {t:"Tools & platforms",i:"wrench",d:"What I use day to day, or am rolling out now.",s:["Kali Linux","Burp Suite","AWS","Azure","GCP","Wazuh","Sentry","Prometheus","Nightwatch","Graylog","Splunk","pfSense","OpenVAS","Docker","Portainer","VirtualBox","Postman","k6","Playwright","GitHub Actions","Jira"],l:["Graylog"]}
+];
+
+const FILTERS = ["All","Security","QA","Infrastructure","Development"];
+
+// ph:true marks text you still need to fill in. Links with href "#" are placeholders.
+const PROJECTS = [
+ {f:1,t:"Home SOC lab with segmented network, SIEM and vulnerability scanning",c:"Security",cat:"Security operations lab",i:"shield-check",st:"Project",
+  d:"A virtualised security operations lab built from scratch in VirtualBox to practise the defensive loop end to end. A pfSense firewall segments the network into VLANs, Windows hosts forward event logs to a Splunk SIEM, and OpenVAS scans deliberately vulnerable targets while Kali plays the attacker.",
+  k:[],
+  tech:["VirtualBox","pfSense","VLANs","Kali Linux","Splunk","OpenVAS","Docker","Portainer","Windows Server 2022","Windows 10","Ubuntu","Debian","Metasploitable 2"],links:[["Read the lab write-up","projects/soc-lab.html","book-open"],["Infrastructure deep dive","projects/lab-infrastructure.html","server-cog"],["Detection & scanning deep dive","projects/detection-lab.html","radar"]]},
+ {t:"Turning honeypot attacks into STIX threat intelligence",c:"Security",cat:"Threat intelligence",i:"bug-play",st:"MSc thesis",
+  d:"My MSc thesis pipeline: real SSH and Telnet attacks captured by a Cowrie honeypot on an isolated cloud VM, grouped into attacker sessions, mapped to MITRE ATT&CK and published as a validated STIX 2.1 bundle.",
+  k:["Turned 4,265 Cowrie events into 770 attacker sessions","Mapped behaviour to T1110 Brute Force and T1105 Ingress Tool Transfer","Produced a validated STIX 2.1 bundle of about 1,440 objects"],
+  tech:["T-Pot","Cowrie","Python","stix2","MITRE ATT&CK","jq"],links:[["Read the write-up","projects/honeypot-threat-intel.html","book-open"]]},
+ {t:"Monitoring Windows and macOS endpoints with Wazuh",c:"Security",cat:"Endpoint monitoring",i:"monitor-check",st:"Project",
+  d:"Deployed Wazuh SIEM in Docker, enrolled real Windows and macOS laptops, and proved the pipeline works by triggering and investigating a failed-logon alert.",
+  k:["Every failed logon from the test reached the dashboard as an alert with user, source and time","Compared what Microsoft Defender blocks with what the SIEM records","Documented the two most common failure points and their fixes"],
+  tech:["Wazuh 4.9","Docker","Ubuntu","UFW","Microsoft Defender"],links:[["Read the write-up","projects/wazuh-siem.html","book-open"]]},
+ {t:"Testing a point-of-sale app with Playwright",c:"QA",cat:"QA & security testing",i:"flask-conical",st:"In progress",
+  d:"Test cases written from requirements, then automated UI and API checks for login, access control and input validation, running on every push.",
+  k:[],
+  tech:["Playwright","JavaScript","Node.js","GitHub Actions"],links:[["Read the write-up","projects/playwright-qa.html","book-open"]]},
+ {t:"Production monitoring & infrastructure security",c:"Security",cat:"Security monitoring",i:"activity",st:"Security",
+  d:"Worked on monitoring for Tourlast's Stays and Flights systems, combining a SIEM with application, metrics and uptime monitoring.",
+  k:["Compared SIEM options and chose Wazuh for host and security event monitoring","Brought Sentry, Prometheus, Nightwatch and an uptime bot together for fuller coverage","Evaluated Graylog for centralised log management"],
+  tech:["Wazuh","Sentry","Prometheus","Nightwatch","Graylog"],links:[]},
+ {t:"Cloud Linux server & VPC deployment",c:"Infrastructure",cat:"Cloud infrastructure",i:"cloud",st:"Project",
+  d:"Provisioning Linux servers, deploying code and designing VPC networking on AWS, Azure and GCP.",
+  k:["Set up and configured Linux servers in the cloud","Deployed application code to cloud hosts","Created VPCs and network segmentation","Add: hardening steps you applied"],kph:3,
+  tech:["Linux","AWS","Azure","GCP","VPC"],links:[["Source code","#","github"],["Documentation","#","book-open"]]},
+ {t:"JavaScript security automation",c:"Development",cat:"JavaScript development",i:"braces",st:"In progress",
+  d:"Add a summary: the security or testing task this script automates and the result.",ph:true,
+  k:["Add: what it automates","Add: what it saved or improved"],kph:true,
+  tech:["JavaScript","Add tools"],links:[["Source code","#","github"]]},
+ {t:"Secure software delivery pipeline",c:"Development",cat:"DevSecOps",i:"git-branch",st:"Planned",
+  d:"Add a summary: the pipeline you built and the security checks it runs, such as dependency scans, SAST or secrets detection.",ph:true,
+  k:["Add: the pipeline stages","Add: the security gates and what they caught"],kph:true,
+  tech:["Add CI tool","Add scanners"],links:[["Source code","#","github"]]}
+];
+
+
+const LEARN = [
+ {t:"PortSwigger Web Security Academy",i:"graduation-cap",d:"Working through hands-on labs on web vulnerabilities, from injection to access control, alongside my day-to-day pentesting."},
+ {t:"TryHackMe Penetration Tester path",i:"flag",d:"Following the structured path for offensive security, building methodology across web, network and system targets."},
+ {t:"DevSecOps",i:"infinity",d:"Putting security checks and monitoring into the delivery pipeline, working toward a DevSecOps role."},
+ {t:"Application & API security",i:"lock-keyhole",d:"Going deeper on the web and mobile APIs I now pentest."},
+ {t:"Log management with Graylog",i:"scroll-text",d:"Centralised logging to complement Wazuh-based security monitoring."},
+ {t:"JavaScript for automation",i:"terminal-square",d:"Scripting repetitive testing and security tasks."},
+ {t:"Infrastructure security",i:"shield-half",d:"Hardening Linux hosts and cloud networks across AWS, Azure and GCP."}
+];
+
+const TTY = [
+ ["p","$ whoami"],["o","penetration tester with a QA background"],
+ ["p","$ cat focus.txt"],["h","web  api  mobile  infra  devsecops"],
+ ["p","$ ./status --now"],["o","Penetration Tester @ Bitwise Solutions"],["o","find -> prove -> document -> retest"],
+ ["p","$ ./history"],["o","QA Assistant @ Tourlast"],
+ ["p","$ ./open-to --roles"],["h","QA · AppSec · DevSecOps · SOC · Infra Security"]
+];
+/* ======= END CONTENT ======= */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const ico=n=>`<i data-lucide="${esc(n)}"></i>`;
+const ph=(s,on)=>on?`<em class="ph">${esc(s)}</em>`:esc(s);
+
+$("#skillGrid").innerHTML=SKILLS.map(s=>`<article class="sk rv"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span>~/skills/${esc(s.t.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}</span></div><header><span class="ic">${ico(s.i)}</span><h3>${esc(s.t)}</h3></header><p>${esc(s.d)}</p><ul class="tags">${s.s.map(x=>`<li${(s.l||[]).includes(x)?' class="l" title="Currently learning"':''}>${esc(x)}</li>`).join("")}</ul></article>`).join("");
+
+const card=p=>{
+ const kl=p.k.map((x,n)=>`<li>${ico("check")}<span>${ph(x,p.kph===true||(typeof p.kph==="number"&&n>=p.kph))}</span></li>`).join("");
+ const tags=`<ul class="tags">${p.tech.map(x=>`<li${/^Add /.test(x)?' class="l"':''}>${esc(x)}</li>`).join("")}</ul>`;
+ const links=!p.links.length?"":`<div class="plinks">${p.links.map(([l,h,i])=>`<a href="${esc(h)}"${h==="#"?' title="Placeholder link"':' rel="noopener"'}>${ico(i)}${esc(l)}</a>`).join("")}</div>`;
+ const head=`<div class="top"><span class="ic">${ico(p.i)}</span><span class="cat">${esc(p.cat)}</span><span class="badge${p.live?" live":""}">${esc(p.st)}</span></div><h3>${esc(p.t)}</h3>`;
+ const kblock=p.k.length?`<ul class="k">${kl}</ul>`:"";
+ const body=p.f?(p.k.length?`<div class="fbody"><div><p>${ph(p.d,p.ph)}</p>${tags}</div>${kblock}</div>`:`<div class="fsolo"><p>${ph(p.d,p.ph)}</p>${tags}</div>`):`<p>${ph(p.d,p.ph)}</p>${kblock}${tags}`;
+ return `<article class="card rv${p.f?" feat":""}" data-c="${esc(p.c)}">${head}${body}${links}</article>`;
+};
+$("#pgrid").innerHTML=PROJECTS.map(card).join("");
+$("#filters").innerHTML=FILTERS.map((f,n)=>`<button type="button" aria-pressed="${n===0}" data-f="${esc(f)}">${esc("--"+f.toLowerCase())}</button>`).join("");
+$("#filters").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ const f=b.dataset.f;
+ const pk=$("#pkick");if(pk)typeKick(pk,"$ ./projects --"+f.toLowerCase());
+ document.querySelectorAll("#pgrid .card").forEach(c=>{c.hidden=!(f==="All"||c.dataset.c===f)});
+});
+$("#pgrid").addEventListener("pointermove",e=>{
+ const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();
+ c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");
+});
+
+
+$("#lgrid").innerHTML=LEARN.map((l,n)=>`<article class="lc rv"><span class="ic">${ico(l.i)}</span><h3>${esc(l.t)}</h3><p>${esc(l.d)}</p><div class="prog" aria-hidden="true"><span style="animation-delay:-${(n*0.5).toFixed(1)}s"></span></div><span class="pl mono">status: <b>in_progress</b></span></article>`).join("");
+
+$("#mailtxt").textContent=EMAIL;
+$("#yr").textContent=new Date().getFullYear();
+$("#mail").addEventListener("click",async()=>{
+ const s=$("#mailtxt");
+ try{await navigator.clipboard.writeText(EMAIL);s.textContent="Copied to clipboard";}catch(err){s.textContent=EMAIL+" (copy manually)";}
+ setTimeout(()=>{s.textContent=EMAIL},2200);
+});
+
+if(window.lucide)lucide.createIcons();
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* section prompts type themselves out when they scroll into view */
+const typeKick=(el,t)=>{
+ const o=el.querySelector(".kt");clearTimeout(el._t);
+ if(reduce){o.textContent=t;return}
+ let i=0;o.textContent="";
+ const s=()=>{o.textContent=t.slice(0,++i);if(i<t.length)el._t=setTimeout(s,45+Math.random()*45)};
+ s();
+};
+const ko=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){typeKick(e.target,e.target.dataset.t);ko.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll(".kick").forEach(k=>ko.observe(k));
+
+/* active nav link */
+const navLinks=[...document.querySelectorAll("#links a")];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section[id]").forEach(s=>so.observe(s));
+
+/* terminal typing */
+const tty=$("#tty");
+const line=(k,t)=>`<span class="${k}">${esc(t)}</span>\n`;
+if(reduce){tty.innerHTML=TTY.map(([k,t])=>line(k,t)).join("")+'<span class="caret"></span>'}
+else{
+ let li=0,ci=0,done="";
+ const step=()=>{
+  if(li>=TTY.length){tty.innerHTML=done+'<span class="caret"></span>';return}
+  const [k,t]=TTY[li];
+  if(k!=="p"){done+=line(k,t);li++;tty.innerHTML=done+'<span class="caret"></span>';setTimeout(step,260);return}
+  ci++;tty.innerHTML=done+`<span class="p">${esc(t.slice(0,ci))}</span><span class="caret"></span>`;
+  if(ci>=t.length){done+=line(k,t);li++;ci=0;setTimeout(step,380)}else setTimeout(step,38+Math.random()*40);
+ };
+ setTimeout(step,500);
+}
+
+/* network topology background, cursor interactive */
+const cv=$("#net"),cx=cv.getContext("2d"),hero=$(".hero");
+let W=0,H=0,nodes=[],run=true,raf=0;
+const M={x:-9999,y:-9999,on:false,R:170};
+const setM=e=>{const r=cv.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top;M.on=true;if(reduce){ease(1);draw()}};
+hero.addEventListener("pointermove",setM);
+hero.addEventListener("pointerdown",setM);
+hero.addEventListener("pointerleave",()=>{M.on=false;if(reduce){ease(1);draw()}});
+/* nodes near the cursor drift away from it, then ease back home */
+const ease=k=>{
+ for(const p of nodes){
+  let tx=0,ty=0;
+  if(M.on){const dx=p.x-M.x,dy=p.y-M.y,d=Math.hypot(dx,dy)||1;if(d<M.R){const f=(1-d/M.R)*38;tx=dx/d*f;ty=dy/d*f}}
+  p.ox+=(tx-p.ox)*k;p.oy+=(ty-p.oy)*k;
+ }
+};
+const size=()=>{
+ const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;
+ cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ const n=Math.round(Math.min(70,W*H/22000));
+ nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,ox:0,oy:0,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.6+.8,g:Math.random()<.18}));
+ draw();
+};
+const draw=()=>{
+ cx.clearRect(0,0,W,H);
+ const P=nodes.map(p=>[p.x+p.ox,p.y+p.oy]);
+ /* soft spotlight under the cursor */
+ if(M.on){const g=cx.createRadialGradient(M.x,M.y,0,M.x,M.y,M.R*1.6);g.addColorStop(0,"rgba(46,242,160,.10)");g.addColorStop(1,"rgba(46,242,160,0)");cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+ for(let a=0;a<P.length;a++){
+  for(let b=a+1;b<P.length;b++){
+   const dx=P[a][0]-P[b][0],dy=P[a][1]-P[b][1],d=Math.hypot(dx,dy);
+   if(d<140){cx.strokeStyle=`rgba(56,214,255,${(1-d/140)*.22})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(P[a][0],P[a][1]);cx.lineTo(P[b][0],P[b][1]);cx.stroke()}
+  }
+ }
+ /* the cursor acts as a node: links to everything in range */
+ if(M.on){
+  for(const [x,y] of P){const d=Math.hypot(x-M.x,y-M.y);if(d<M.R+40){cx.strokeStyle=`rgba(46,242,160,${(1-d/(M.R+40))*.55})`;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(M.x,M.y);cx.lineTo(x,y);cx.stroke()}}
+  cx.fillStyle="rgba(46,242,160,.95)";cx.beginPath();cx.arc(M.x,M.y,3,0,7);cx.fill();
+  cx.strokeStyle="rgba(46,242,160,.35)";cx.beginPath();cx.arc(M.x,M.y,10,0,7);cx.stroke();
+ }
+ nodes.forEach((p,i)=>{
+  const [x,y]=P[i],near=M.on&&Math.hypot(x-M.x,y-M.y)<M.R+40;
+  cx.fillStyle=p.g||near?"rgba(46,242,160,.95)":"rgba(140,190,230,.55)";
+  cx.beginPath();cx.arc(x,y,(p.g?p.r+.8:p.r)+(near?.8:0),0,7);cx.fill();
+ });
+};
+const tick=()=>{
+ for(const p of nodes){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+ ease(.08);draw();if(run)raf=requestAnimationFrame(tick);
+};
+const ro=new ResizeObserver(size);ro.observe(cv);
+if(!reduce){
+ const vo=new IntersectionObserver(es=>{run=es[0].isIntersecting&&!document.hidden;cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(tick)});
+ vo.observe(cv);
+ document.addEventListener("visibilitychange",()=>{run=!document.hidden;cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(tick)});
+}
+}
+</script>
 </body>
 </html>
